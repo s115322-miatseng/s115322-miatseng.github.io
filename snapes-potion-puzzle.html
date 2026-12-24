@@ -10,13 +10,10 @@
   <style>
     :root {
       --bg-dark: #09080c;
-      --panel-bg: rgba(20, 16, 24, 0.9);
       --gold: #d4af37;
       --gold-soft: #f0d78c;
       --parchment-bg: linear-gradient(155deg, #f7ecd2 0%, #ead6aa 52%, #dfc38d 100%);
       --ink: #1f1209;
-      --purple-fire: #a855f7;
-      --black-fire: #0d0d12;
       --danger: #e11d48;
       --wine: #d97706;
       --forward: #10b981;
@@ -261,7 +258,7 @@
       z-index: 5;
     }
 
-    /* ========== 場景 3：魔藥謎題（左側常駐卷軸 + 右側橡木長桌） ========== */
+    /* ========== 場景 3：魔藥謎題（左側加寬常駐卷軸 + 右側橡木長桌） ========== */
     #scene-puzzle {
       display: none;
       flex-direction: row;
@@ -271,12 +268,12 @@
     }
     #scene-puzzle.active { display: flex; }
 
-    /* 左側常駐羊皮紙卷軸 */
+    /* 左側加寬羊皮紙卷軸 */
     .scroll-sidebar {
-      width: 370px;
-      min-width: 310px;
+      width: 460px;
+      min-width: 360px;
       height: 100%;
-      padding: 16px;
+      padding: 18px;
       overflow-y: auto;
       background: rgba(12, 9, 14, 0.72);
       border-right: 1px solid rgba(212, 175, 55, 0.25);
@@ -293,7 +290,7 @@
       background: var(--parchment-bg);
       color: var(--ink);
       border-radius: 10px;
-      padding: 18px 18px 22px;
+      padding: 20px 22px 24px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.55), inset 0 0 26px rgba(120, 82, 32, 0.28);
       border: 2px solid #9d7b47;
       position: relative;
@@ -302,13 +299,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px dashed rgba(31,18,9,0.3);
       padding-bottom: 8px;
     }
     .parchment-title {
       font-family: 'Noto Serif TC', serif;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       color: #3a1f0b;
     }
@@ -318,7 +315,7 @@
     }
     .lang-tab {
       font-size: 12px;
-      padding: 3px 7px;
+      padding: 4px 9px;
       border-radius: 4px;
       border: 1px solid rgba(31,18,9,0.35);
       background: rgba(255,255,255,0.45);
@@ -330,29 +327,29 @@
       color: #f7ecd2;
     }
     .poem-intro {
-      font-size: 13.5px;
-      line-height: 1.68;
-      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.72;
+      margin-bottom: 14px;
       color: #241409;
     }
     .poem-en {
       font-family: 'Cinzel', 'Noto Serif TC', serif;
-      font-size: 12px;
-      line-height: 1.55;
+      font-size: 12.5px;
+      line-height: 1.6;
       color: #4b2d16;
-      margin-top: 4px;
+      margin-top: 5px;
       font-style: italic;
     }
     .clue-item {
-      padding: 8px 10px;
-      margin-bottom: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
       border-radius: 6px;
       border: 1px solid rgba(31,18,9,0.16);
       background: rgba(255,255,255,0.32);
       cursor: pointer;
       transition: all 0.2s;
-      font-size: 13.5px;
-      line-height: 1.58;
+      font-size: 14px;
+      line-height: 1.62;
     }
     .clue-item:hover { background: rgba(255,255,255,0.58); }
     .clue-item.highlighted {
@@ -362,23 +359,23 @@
     }
     .hint-box {
       margin-top: 12px;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 6px;
       background: rgba(58, 31, 11, 0.1);
       border-left: 4px solid #7c4d0f;
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 13.5px;
+      line-height: 1.65;
       display: none;
     }
     .hint-btn {
       margin-top: 10px;
       width: 100%;
-      padding: 8px;
+      padding: 9px;
       border-radius: 6px;
       border: 1px solid #6b4312;
       background: #472811;
       color: #f7ecd2;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -447,12 +444,12 @@
     }
     .bottles-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(94px, 1fr));
+      grid-template-columns: repeat(7, minmax(90px, 1fr));
       gap: 10px;
       align-items: end;
     }
-    @media (max-width: 1120px) {
-      .bottles-grid { grid-template-columns: repeat(4, minmax(100px, 1fr)); }
+    @media (max-width: 1220px) {
+      .bottles-grid { grid-template-columns: repeat(4, minmax(96px, 1fr)); }
     }
     .bottle-card {
       display: flex;
@@ -489,7 +486,6 @@
       font-weight: 400;
       display: block;
     }
-    /* 排除 / 鎖定標記膠囊 */
     .mark-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -555,7 +551,7 @@
       justify-content: center;
       background: radial-gradient(circle at 50% 35%, #231b14 0%, #09070b 75%);
       padding: 14px;
-      gap: 12px;
+      gap: 10px;
       overflow-y: auto;
     }
     .mirror-inscription-box {
@@ -586,10 +582,10 @@
 
     .mirror-frame {
       position: relative;
-      width: min(370px, 84vw);
-      height: min(440px, 56vh);
+      width: min(360px, 84vw);
+      height: min(420px, 52vh);
       padding: 16px;
-      border-radius: 190px 190px 18px 18px;
+      border-radius: 185px 185px 18px 18px;
       background: linear-gradient(145deg, #f3d986 0%, #b58922 35%, #6e4f0e 70%, #d4af37 100%);
       box-shadow: 0 22px 60px rgba(0,0,0,0.9), 0 0 38px rgba(212,175,55,0.22);
     }
@@ -597,7 +593,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 174px 174px 8px 8px;
+      border-radius: 168px 168px 8px 8px;
       overflow: hidden;
       background:
         radial-gradient(circle at 32% 24%, rgba(255,255,255,0.16) 0%, transparent 45%),
@@ -653,7 +649,7 @@
     }
     .muggle-alert {
       font-family: 'Cinzel', sans-serif;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: #fb7185;
       text-shadow: 0 0 20px rgba(244,63,94,0.8);
@@ -675,7 +671,7 @@
     .mirror-input-bar {
       display: flex;
       gap: 8px;
-      width: min(440px, 92vw);
+      width: min(460px, 92vw);
     }
     .mirror-input {
       flex: 1;
@@ -696,6 +692,20 @@
       color: #1f1407;
       font-weight: 700;
       cursor: pointer;
+    }
+    .mirror-hint {
+      font-size: 12.5px;
+      color: #cbbba0;
+      text-align: center;
+      max-width: 520px;
+      line-height: 1.5;
+    }
+    .mirror-hint code {
+      color: var(--gold-soft);
+      background: rgba(255,255,255,0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
     }
   </style>
 </head>
@@ -737,7 +747,7 @@
 
   <!-- 場景 3：魔藥謎題主場景 -->
   <section id="scene-puzzle" class="scene">
-    <!-- 左側常駐雙語卷軸 -->
+    <!-- 左側加寬常駐雙語卷軸 -->
     <aside class="scroll-sidebar" id="scroll-sidebar">
       <div class="parchment">
         <div class="parchment-header">
@@ -827,9 +837,13 @@
     </div>
 
     <form class="mirror-input-bar" onsubmit="handleMirrorSubmit(event)">
-      <input type="text" class="mirror-input" id="mirror-input" placeholder="凝視鏡面，輸入文字…" autocomplete="off" />
+      <input type="text" class="mirror-input" id="mirror-input" placeholder="凝視鏡面，輸入名字或任何文字…" autocomplete="off" />
       <button type="submit" class="mirror-submit">凝視</button>
     </form>
+
+    <div class="mirror-hint">
+      可試著輸入：<code>harry potter</code>、<code>ron weasley</code>、<code>hermione granger</code>、<code>albus dumbledore</code>、<code>severus snape</code>，也可以輸入你自己想要的東西！
+    </div>
   </section>
 
   <script>
@@ -843,11 +857,12 @@
       { id: 7, label: '7 號', size: '偏瘦', w: 34, h: 84, color: '#d97706', neck: 11, content: 'wine' }
     ];
 
+    // 純邏輯引導，絕不透露任何瓶號或答案
     const HINTS = [
-      '步驟 1：毒藥總在蕁麻酒的左邊，加上 2 號與 6/7 號是雙胞胎（本版採經典解法 2 與 7 為蕁麻酒）。',
-      '步驟 2：最大的 6 號與最小的 3 號都不是毒藥，所以毒藥只能是 1、4、5 號。',
-      '步驟 3：兩端（1 號與 7 號）都不是前進用的；只剩下 3 號（最小）與 6 號（最大）。',
-      '步驟 4：穿過黑火前進的正是<strong>最小的那一瓶 — 3 號瓶</strong>！'
+      '步驟 1：先從第四條線索下手，找出哪兩個位置裝著同樣的東西，它們不可能是毒藥或前進／後退藥水嗎？',
+      '步驟 2：再結合第三條線索，看看最小與最大的瓶子分別落在哪裡，把它們的「毒藥」選項劃掉。',
+      '步驟 3：毒藥一定在蕁麻酒的左邊，利用這一點去對照剩下的空位，就能鎖定哪幾個瓶子最危險。',
+      '步驟 4：最後回到第二條線索，排在兩端的瓶子都不是前進用的，剩下的選項應該就很清楚囉！'
     ];
     let hintIndex = 0;
 
@@ -946,7 +961,7 @@
       const banner = document.getElementById('status-banner');
       if (b.content === 'forward') {
         banner.className = 'status-banner success';
-        banner.innerHTML = '冰涼的感覺流遍全身！你選對了 <strong>3 號最小瓶</strong>，準備穿越黑火…';
+        banner.innerHTML = '冰涼的感覺流遍全身！你選對了前進的魔藥，準備穿越黑火…';
         setTimeout(() => runWalkTransition('mirror'), 1200);
       } else if (b.content === 'back') {
         banner.className = 'status-banner';
@@ -985,16 +1000,14 @@
       const text = raw.toLowerCase();
       const v = document.getElementById('mirror-vision');
 
-      // 先重設淡入動畫
       v.classList.remove('reveal');
       void v.offsetWidth;
 
       const hasStone = text.includes('stone');
       const hasNotUse = /\bnot\s+use\b/.test(text);
-      const hasFind = text.includes('find');
 
-      // 無提示魔法石隱藏彩蛋（檢查 stone + not use，亦相容 stone + find + not use）
-      if (hasStone && hasNotUse && (hasFind || text.includes('want') || true)) {
+      // 無提示魔法石隱藏彩蛋（檢查 stone + not use）
+      if (hasStone && hasNotUse) {
         v.innerHTML = `
           <div class="stone-orb"></div>
           <div class="vision-title">魔法石出現了</div>
