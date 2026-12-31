@@ -51,11 +51,7 @@
       color: var(--gold-soft);
       letter-spacing: 1px;
     }
-    .topbar-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; }
     .nav-btn {
       background: rgba(255,255,255,0.08);
       color: #f8efe0;
@@ -66,23 +62,11 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .nav-btn:hover {
-      background: rgba(212, 175, 55, 0.22);
-      border-color: var(--gold);
-    }
-    .nav-btn.primary {
-      background: rgba(212, 175, 55, 0.2);
-      color: var(--gold-soft);
-      font-weight: 700;
-    }
+    .nav-btn:hover { background: rgba(212, 175, 55, 0.22); border-color: var(--gold); }
+    .nav-btn.primary { background: rgba(212, 175, 55, 0.2); color: var(--gold-soft); font-weight: 700; }
 
     /* 場景容器 */
-    .scene {
-      position: fixed;
-      inset: 52px 0 0 0;
-      display: none;
-      overflow: hidden;
-    }
+    .scene { position: fixed; inset: 52px 0 0 0; display: none; overflow: hidden; }
     .scene.active { display: flex; }
 
     /* ========== 場景 0：正中央大標題開場 ========== */
@@ -139,156 +123,66 @@
       background: #000;
     }
     .door-behind {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at 50% 60%, #4c1d95 0%, #1a1026 48%, #07050a 85%);
       color: var(--gold-soft);
       font-family: 'Noto Serif TC', serif;
-      font-size: 20px;
-      letter-spacing: 3px;
+      font-size: 20px; letter-spacing: 3px;
     }
     .door-leaf {
-      position: absolute;
-      top: 0; bottom: 0;
-      width: 50%;
+      position: absolute; top: 0; bottom: 0; width: 50%;
       background:
         repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 2px, transparent 2px, transparent 58px),
         linear-gradient(90deg, #2d2632, #3f3644, #2a232e);
       border: 2px solid #18131b;
       transition: transform 1.6s cubic-bezier(0.25, 0.85, 0.25, 1);
-      display: flex;
-      align-items: center;
+      display: flex; align-items: center;
     }
-    .door-left {
-      left: 0;
-      transform-origin: left center;
-      justify-content: flex-end;
-      padding-right: 26px;
-    }
-    .door-right {
-      right: 0;
-      transform-origin: right center;
-      justify-content: flex-start;
-      padding-left: 26px;
-    }
-    .door-ring {
-      width: 34px; height: 34px;
-      border: 5px solid var(--gold);
-      border-radius: 50%;
-      box-shadow: 0 2px 8px #000;
-    }
+    .door-left { left: 0; transform-origin: left center; justify-content: flex-end; padding-right: 26px; }
+    .door-right { right: 0; transform-origin: right center; justify-content: flex-start; padding-left: 26px; }
+    .door-ring { width: 34px; height: 34px; border: 5px solid var(--gold); border-radius: 50%; box-shadow: 0 2px 8px #000; }
     .door-frame.open .door-left { transform: rotateY(-108deg); }
     .door-frame.open .door-right { transform: rotateY(108deg); }
 
-    /* 共用半透明羊皮紙簡介卡片（開場石門 & 意若思鏡前） */
     .intro-overlay {
-      position: absolute;
-      z-index: 12;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      gap: 18px;
+      position: absolute; z-index: 12; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; gap: 18px;
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
-    .intro-overlay.hidden {
-      opacity: 0;
-      transform: translateY(-16px) scale(0.97);
-      pointer-events: none;
-    }
+    .intro-overlay.hidden { opacity: 0; transform: translateY(-16px) scale(0.97); pointer-events: none; }
     .intro-parchment {
-      width: min(820px, 94vw);
-      max-height: 70vh;
-      overflow-y: auto;
+      width: min(820px, 94vw); max-height: 70vh; overflow-y: auto;
       background: linear-gradient(155deg, rgba(247, 236, 210, 0.92) 0%, rgba(234, 214, 170, 0.9) 55%, rgba(223, 195, 141, 0.9) 100%);
-      color: var(--ink);
-      border: 2px solid #9d7b47;
-      border-radius: 12px;
-      padding: 22px 26px;
+      color: var(--ink); border: 2px solid #9d7b47; border-radius: 12px; padding: 22px 26px;
       box-shadow: 0 18px 46px rgba(0,0,0,0.75), inset 0 0 28px rgba(120, 82, 32, 0.28);
       backdrop-filter: blur(4px);
     }
-    .intro-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
+    .intro-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     @media (max-width: 740px) {
-      .intro-columns {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-      .intro-col-en {
-        border-left: none !important;
-        padding-left: 0 !important;
-        border-top: 1px dashed rgba(31,18,9,0.28);
-        padding-top: 14px;
-      }
+      .intro-columns { grid-template-columns: 1fr; gap: 18px; }
+      .intro-col-en { border-left: none !important; padding-left: 0 !important; border-top: 1px dashed rgba(31,18,9,0.28); padding-top: 14px; }
     }
-    .intro-heading {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: #3a1f0b;
-      margin-bottom: 10px;
-      letter-spacing: 0.5px;
-    }
-    .intro-heading.en {
-      font-family: Georgia, 'Times New Roman', serif;
-    }
-    .intro-text {
-      font-size: 14px;
-      line-height: 1.7;
-      color: #241409;
-    }
+    .intro-heading { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 700; color: #3a1f0b; margin-bottom: 10px; letter-spacing: 0.5px; }
+    .intro-heading.en { font-family: Georgia, 'Times New Roman', serif; }
+    .intro-text { font-size: 14px; line-height: 1.7; color: #241409; }
     .intro-text p + p { margin-top: 10px; }
-    .intro-text.en {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 13.5px;
-      line-height: 1.65;
-    }
-    .intro-col-en {
-      border-left: 1px dashed rgba(31,18,9,0.28);
-      padding-left: 22px;
-    }
+    .intro-text.en { font-family: Georgia, 'Times New Roman', serif; font-size: 13.5px; line-height: 1.65; }
+    .intro-col-en { border-left: 1px dashed rgba(31,18,9,0.28); padding-left: 22px; }
 
     .enter-btn {
       background: linear-gradient(135deg, #c99d2f, #f0d78c, #b58922);
-      color: #1f1407;
-      border: none;
-      padding: 13px 36px;
-      font-size: 16px;
-      font-weight: 700;
-      font-family: 'Noto Serif TC', serif;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.55);
-      transition: transform 0.2s;
+      color: #1f1407; border: none; padding: 13px 36px; font-size: 16px; font-weight: 700;
+      font-family: 'Noto Serif TC', serif; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.55); transition: transform 0.2s;
     }
     .enter-btn:hover { transform: scale(1.05); }
 
     /* ========== 場景 2：3D 第一人稱走廊步行過場 ========== */
-    #scene-walk {
-      align-items: center;
-      justify-content: center;
-      background: #060508;
-      perspective: 720px;
-    }
-    .corridor-world {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transform: translateZ(-520px);
-    }
-    .corridor-world.walking {
-      animation: walkForward 2.8s ease-in-out forwards;
-    }
+    #scene-walk { align-items: center; justify-content: center; background: #060508; perspective: 720px; }
+    .corridor-world { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: translateZ(-520px); }
+    .corridor-world.walking { animation: walkForward 2.8s ease-in-out forwards; }
     @keyframes walkForward {
       0%   { transform: translateZ(-540px) translateY(0px); }
       20%  { transform: translateZ(-360px) translateY(-10px); }
@@ -297,655 +191,286 @@
       80%  { transform: translateZ(140px)  translateY(3px); }
       100% { transform: translateZ(280px)  translateY(0px); }
     }
-    .corridor-floor, .corridor-ceiling, .corridor-wall-l, .corridor-wall-r {
-      position: absolute;
-      background-size: 80px 80px;
-    }
+    .corridor-floor, .corridor-ceiling, .corridor-wall-l, .corridor-wall-r { position: absolute; background-size: 80px 80px; }
     .corridor-floor {
-      width: 700px; height: 1400px;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -10%) rotateX(90deg);
-      background:
-        repeating-linear-gradient(0deg, rgba(0,0,0,0.6) 0 3px, transparent 3px 80px),
-        repeating-linear-gradient(90deg, rgba(0,0,0,0.6) 0 3px, transparent 3px 80px),
-        linear-gradient(#1b171f, #2c2633);
+      width: 700px; height: 1400px; left: 50%; top: 50%; transform: translate(-50%, -10%) rotateX(90deg);
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.6) 0 3px, transparent 3px 80px),
+                  repeating-linear-gradient(90deg, rgba(0,0,0,0.6) 0 3px, transparent 3px 80px),
+                  linear-gradient(#1b171f, #2c2633);
     }
-    .corridor-ceiling {
-      width: 700px; height: 1400px;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -90%) rotateX(-90deg);
-      background: linear-gradient(#0b090e, #18131d);
-    }
+    .corridor-ceiling { width: 700px; height: 1400px; left: 50%; top: 50%; transform: translate(-50%, -90%) rotateX(-90deg); background: linear-gradient(#0b090e, #18131d); }
     .corridor-wall-l {
-      width: 1400px; height: 600px;
-      left: 50%; top: 50%;
-      transform: translate(-100%, -50%) translateX(-120px) rotateY(90deg);
-      background:
-        repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0 3px, transparent 3px 60px),
-        linear-gradient(90deg, #16121b, #28212e);
+      width: 1400px; height: 600px; left: 50%; top: 50%; transform: translate(-100%, -50%) translateX(-120px) rotateY(90deg);
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0 3px, transparent 3px 60px), linear-gradient(90deg, #16121b, #28212e);
     }
     .corridor-wall-r {
-      width: 1400px; height: 600px;
-      left: 50%; top: 50%;
-      transform: translate(0%, -50%) translateX(120px) rotateY(-90deg);
-      background:
-        repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0 3px, transparent 3px 60px),
-        linear-gradient(-90deg, #16121b, #28212e);
+      width: 1400px; height: 600px; left: 50%; top: 50%; transform: translate(0%, -50%) translateX(120px) rotateY(-90deg);
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0 3px, transparent 3px 60px), linear-gradient(-90deg, #16121b, #28212e);
     }
-    .corridor-end {
-      position: absolute;
-      left: 50%; top: 50%;
-      width: 340px; height: 340px;
-      transform: translate(-50%, -50%) translateZ(-320px);
-      border-radius: 50%;
-      filter: blur(2px);
-    }
-    .corridor-end.to-table {
-      background: radial-gradient(circle, rgba(168,85,247,0.8) 0%, rgba(212,175,55,0.3) 40%, transparent 72%);
-    }
-    .corridor-end.to-duel {
-      background: radial-gradient(circle, rgba(225,29,72,0.75) 0%, rgba(20,20,28,0.85) 45%, transparent 75%);
-    }
-    .corridor-end.to-mirror {
-      background: radial-gradient(circle, rgba(240,215,140,0.9) 0%, rgba(16,16,24,0.8) 48%, transparent 75%);
-    }
+    .corridor-end { position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; transform: translate(-50%, -50%) translateZ(-320px); border-radius: 50%; filter: blur(2px); }
+    .corridor-end.to-table { background: radial-gradient(circle, rgba(168,85,247,0.8) 0%, rgba(212,175,55,0.3) 40%, transparent 72%); }
+    .corridor-end.to-duel { background: radial-gradient(circle, rgba(225,29,72,0.75) 0%, rgba(20,20,28,0.85) 45%, transparent 75%); }
+    .corridor-end.to-mirror { background: radial-gradient(circle, rgba(240,215,140,0.9) 0%, rgba(16,16,24,0.8) 48%, transparent 75%); }
     .walk-caption {
-      position: fixed;
-      bottom: 36px;
-      left: 50%;
-      transform: translateX(-50%);
-      max-width: min(760px, 90vw);
-      text-align: center;
-      font-family: 'Noto Serif TC', serif;
-      font-size: 18px;
-      line-height: 1.6;
-      color: var(--gold-soft);
-      letter-spacing: 1.5px;
-      text-shadow: 0 2px 14px #000;
-      z-index: 5;
+      position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%); max-width: min(760px, 90vw);
+      text-align: center; font-family: 'Noto Serif TC', serif; font-size: 18px; line-height: 1.6;
+      color: var(--gold-soft); letter-spacing: 1.5px; text-shadow: 0 2px 14px #000; z-index: 5;
     }
 
-    /* ========== 場景 3：魔藥謎題（左側加寬常駐卷軸 + 右側橡木長桌） ========== */
+    /* ========== 場景 3：魔藥謎題 ========== */
     #scene-puzzle {
-      display: none;
-      flex-direction: row;
-      background:
-        radial-gradient(circle at 65% 22%, rgba(168,85,247,0.22) 0%, transparent 45%),
-        radial-gradient(circle at 82% 28%, rgba(20,20,30,0.9) 0%, #09080c 60%);
+      display: none; flex-direction: row;
+      background: radial-gradient(circle at 65% 22%, rgba(168,85,247,0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 82% 28%, rgba(20,20,30,0.9) 0%, #09080c 60%);
     }
     #scene-puzzle.active { display: flex; }
-
-    /* 左側加寬羊皮紙卷軸 */
     .scroll-sidebar {
-      width: 460px;
-      min-width: 360px;
-      height: 100%;
-      padding: 18px;
-      overflow-y: auto;
-      background: rgba(12, 9, 14, 0.72);
-      border-right: 1px solid rgba(212, 175, 55, 0.25);
-      transition: all 0.28s ease;
+      width: 460px; min-width: 360px; height: 100%; padding: 18px; overflow-y: auto;
+      background: rgba(12, 9, 14, 0.72); border-right: 1px solid rgba(212, 175, 55, 0.25); transition: all 0.28s ease;
     }
-    .scroll-sidebar.collapsed {
-      width: 0;
-      min-width: 0;
-      padding: 0;
-      overflow: hidden;
-      border-right: none;
-    }
+    .scroll-sidebar.collapsed { width: 0; min-width: 0; padding: 0; overflow: hidden; border-right: none; }
     .parchment {
-      background: var(--parchment-bg);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 20px 22px 24px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.55), inset 0 0 26px rgba(120, 82, 32, 0.28);
-      border: 2px solid #9d7b47;
-      position: relative;
+      background: var(--parchment-bg); color: var(--ink); border-radius: 10px; padding: 20px 22px 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55), inset 0 0 26px rgba(120, 82, 32, 0.28); border: 2px solid #9d7b47;
     }
-    .parchment-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      border-bottom: 1px dashed rgba(31,18,9,0.3);
-      padding-bottom: 8px;
-    }
-    .parchment-title {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: #3a1f0b;
-    }
-    .lang-tabs {
-      display: flex;
-      gap: 4px;
-    }
-    .lang-tab {
-      font-size: 12px;
-      padding: 4px 9px;
-      border-radius: 4px;
-      border: 1px solid rgba(31,18,9,0.35);
-      background: rgba(255,255,255,0.45);
-      color: #2b180b;
-      cursor: pointer;
-    }
-    .lang-tab.active {
-      background: #3a1f0b;
-      color: #f7ecd2;
-    }
-    .poem-intro {
-      font-size: 14px;
-      line-height: 1.72;
-      margin-bottom: 14px;
-      color: #241409;
-    }
-    .poem-en {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: #241409;
-      font-weight: 500;
-      margin-top: 6px;
-      font-style: normal;
-    }
-    .clue-item {
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(31,18,9,0.16);
-      background: rgba(255,255,255,0.32);
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 14px;
-      line-height: 1.62;
-    }
+    .parchment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px dashed rgba(31,18,9,0.3); padding-bottom: 8px; }
+    .parchment-title { font-family: 'Noto Serif TC', serif; font-size: 17px; font-weight: 700; color: #3a1f0b; }
+    .lang-tabs { display: flex; gap: 4px; }
+    .lang-tab { font-size: 12px; padding: 4px 9px; border-radius: 4px; border: 1px solid rgba(31,18,9,0.35); background: rgba(255,255,255,0.45); color: #2b180b; cursor: pointer; }
+    .lang-tab.active { background: #3a1f0b; color: #f7ecd2; }
+    .poem-intro { font-size: 14px; line-height: 1.72; margin-bottom: 14px; color: #241409; }
+    .poem-en { font-family: Georgia, 'Times New Roman', serif; font-size: 13.5px; line-height: 1.65; color: #241409; font-weight: 500; margin-top: 6px; font-style: normal; }
+    .clue-item { padding: 10px 12px; margin-bottom: 10px; border-radius: 6px; border: 1px solid rgba(31,18,9,0.16); background: rgba(255,255,255,0.32); cursor: pointer; transition: all 0.2s; font-size: 14px; line-height: 1.62; }
     .clue-item:hover { background: rgba(255,255,255,0.58); }
-    .clue-item.highlighted {
-      background: rgba(212, 175, 55, 0.35);
-      border-color: #7c4d0f;
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.4);
-    }
-    .hint-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 6px;
-      background: rgba(58, 31, 11, 0.1);
-      border-left: 4px solid #7c4d0f;
-      font-size: 13.5px;
-      line-height: 1.65;
-      display: none;
-    }
-    .hint-btn {
-      margin-top: 10px;
-      width: 100%;
-      padding: 9px;
-      border-radius: 6px;
-      border: 1px solid #6b4312;
-      background: #472811;
-      color: #f7ecd2;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .clue-item.highlighted { background: rgba(212, 175, 55, 0.35); border-color: #7c4d0f; box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.4); }
+    .hint-box { margin-top: 12px; padding: 12px 14px; border-radius: 6px; background: rgba(58, 31, 11, 0.1); border-left: 4px solid #7c4d0f; font-size: 13.5px; line-height: 1.65; display: none; }
+    .hint-btn { margin-top: 10px; width: 100%; padding: 9px; border-radius: 6px; border: 1px solid #6b4312; background: #472811; color: #f7ecd2; font-size: 14px; font-weight: 600; cursor: pointer; }
     .hint-btn:hover { background: #5e3618; }
 
-    /* 右側第一人稱橡木長桌區 */
-    .table-stage {
-      flex: 1;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow-y: auto;
-      padding: 14px 20px 22px;
-    }
-    .fire-arches {
-      display: flex;
-      justify-content: center;
-      gap: 60px;
-      margin-bottom: 10px;
-    }
-    .arch-badge {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      text-shadow: 0 1px 4px #000;
-    }
-    .arch-purple {
-      background: rgba(168, 85, 247, 0.22);
-      border: 1px solid rgba(168, 85, 247, 0.65);
-      color: #e9d5ff;
-      box-shadow: 0 0 22px rgba(168, 85, 247, 0.35);
-    }
-    .arch-black {
-      background: rgba(15, 15, 22, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #f8efe0;
-      box-shadow: 0 0 22px rgba(0, 0, 0, 0.85);
-    }
-    .flame-dot {
-      width: 12px; height: 18px;
-      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      animation: flicker 0.9s infinite alternate ease-in-out;
-    }
+    .table-stage { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; padding: 14px 20px 22px; }
+    .fire-arches { display: flex; justify-content: center; gap: 60px; margin-bottom: 10px; }
+    .arch-badge { display: flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; text-shadow: 0 1px 4px #000; }
+    .arch-purple { background: rgba(168, 85, 247, 0.22); border: 1px solid rgba(168, 85, 247, 0.65); color: #e9d5ff; box-shadow: 0 0 22px rgba(168, 85, 247, 0.35); }
+    .arch-black { background: rgba(15, 15, 22, 0.9); border: 1px solid rgba(255, 255, 255, 0.28); color: #f8efe0; box-shadow: 0 0 22px rgba(0, 0, 0, 0.85); }
+    .flame-dot { width: 12px; height: 18px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; animation: flicker 0.9s infinite alternate ease-in-out; }
     .flame-purple { background: radial-gradient(circle at 50% 70%, #f5d0fe, #9333ea); }
     .flame-black { background: radial-gradient(circle at 50% 70%, #4b5563, #000000); border: 1px solid #9ca3af; }
-    @keyframes flicker {
-      from { transform: scaleY(0.92) rotate(-3deg); }
-      to   { transform: scaleY(1.12) rotate(3deg); }
-    }
+    @keyframes flicker { from { transform: scaleY(0.92) rotate(-3deg); } to { transform: scaleY(1.12) rotate(3deg); } }
 
     .oak-table {
-      margin: auto 0;
-      padding: 24px 16px 20px;
-      border-radius: 16px;
-      background:
-        repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0 4px, transparent 4px 28px),
-        linear-gradient(180deg, #3c2415 0%, #2b180d 55%, #1d1009 100%);
-      border: 2px solid #5c3921;
-      box-shadow: 0 24px 50px rgba(0,0,0,0.85), inset 0 12px 24px rgba(255,200,140,0.08);
+      margin: auto 0; padding: 24px 16px 20px; border-radius: 16px;
+      background: repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0 4px, transparent 4px 28px),
+                  linear-gradient(180deg, #3c2415 0%, #2b180d 55%, #1d1009 100%);
+      border: 2px solid #5c3921; box-shadow: 0 24px 50px rgba(0,0,0,0.85), inset 0 12px 24px rgba(255,200,140,0.08);
     }
-    .bottles-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(90px, 1fr));
-      gap: 10px;
-      align-items: end;
-    }
-    @media (max-width: 1220px) {
-      .bottles-grid { grid-template-columns: repeat(4, minmax(96px, 1fr)); }
-    }
-    .bottle-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 10px 6px 10px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .bottle-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(212, 175, 55, 0.65);
-    }
-    .bottle-visual {
-      height: 118px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      margin-bottom: 6px;
-      cursor: pointer;
-    }
-    .bottle-label {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--gold-soft);
-      margin-bottom: 8px;
-      text-align: center;
-    }
-    .bottle-size-tag {
-      font-size: 11px;
-      color: #d6c8b4;
-      font-weight: 400;
-      display: block;
-    }
-    .mark-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      width: 100%;
-      margin-bottom: 8px;
-    }
-    .mark-chip {
-      font-size: 11.5px;
-      padding: 4px 2px;
-      border-radius: 4px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.08);
-      color: #f8efe0;
-      cursor: pointer;
-      text-align: center;
-      user-select: none;
-      transition: all 0.15s;
-    }
-    .mark-chip.eliminated {
-      text-decoration: line-through;
-      opacity: 0.36;
-      background: rgba(0,0,0,0.45);
-      color: #9ca3af;
-    }
+    .bottles-grid { display: grid; grid-template-columns: repeat(7, minmax(90px, 1fr)); gap: 10px; align-items: end; }
+    @media (max-width: 1220px) { .bottles-grid { grid-template-columns: repeat(4, minmax(96px, 1fr)); } }
+    .bottle-card { display: flex; flex-direction: column; align-items: center; padding: 10px 6px; border-radius: 10px; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(212, 175, 55, 0.2); transition: transform 0.2s, border-color 0.2s; }
+    .bottle-card:hover { transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.65); }
+    .bottle-visual { height: 118px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 6px; cursor: pointer; }
+    .bottle-label { font-size: 13.5px; font-weight: 700; color: var(--gold-soft); margin-bottom: 8px; text-align: center; }
+    .bottle-size-tag { font-size: 11px; color: #d6c8b4; font-weight: 400; display: block; }
+    .mark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; margin-bottom: 8px; }
+    .mark-chip { font-size: 11.5px; padding: 4px 2px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #f8efe0; cursor: pointer; text-align: center; user-select: none; transition: all 0.15s; }
+    .mark-chip.eliminated { text-decoration: line-through; opacity: 0.36; background: rgba(0,0,0,0.45); color: #9ca3af; }
     .mark-chip.confirmed[data-type="poison"]  { background: var(--danger); border-color: #fda4af; font-weight: 700; }
     .mark-chip.confirmed[data-type="wine"]    { background: var(--wine); border-color: #fcd34d; font-weight: 700; }
     .mark-chip.confirmed[data-type="forward"] { background: var(--forward); border-color: #6ee7b7; font-weight: 700; color: #052e16; }
     .mark-chip.confirmed[data-type="back"]    { background: var(--back); border-color: #7dd3fc; font-weight: 700; color: #082f49; }
-
-    .drink-btn {
-      width: 100%;
-      padding: 6px;
-      border-radius: 6px;
-      border: 1px solid var(--gold);
-      background: rgba(212, 175, 55, 0.22);
-      color: var(--gold-soft);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
+    .drink-btn { width: 100%; padding: 6px; border-radius: 6px; border: 1px solid var(--gold); background: rgba(212, 175, 55, 0.22); color: var(--gold-soft); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
     .drink-btn:hover { background: rgba(212, 175, 55, 0.45); color: #fff; }
-
-    .status-banner {
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.58);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      text-align: center;
-      font-size: 14.5px;
-      line-height: 1.5;
-      color: #f8efe0;
-    }
+    .status-banner { margin-top: 12px; padding: 12px 16px; border-radius: 8px; background: rgba(0, 0, 0, 0.58); border: 1px solid rgba(212, 175, 55, 0.35); text-align: center; font-size: 14.5px; line-height: 1.5; color: #f8efe0; }
     .status-banner.error { border-color: var(--danger); color: #fecdd3; }
     .status-banner.success { border-color: var(--forward); color: #a7f3d0; }
 
-    /* ========== 新場景：奎若與佛地魔對峙（方案 A） ========== */
+    /* ========== 場景 3.5：第一人稱奎若 / 佛地魔決鬥 ========== */
     #scene-duel {
+      position: fixed;
+      inset: 52px 0 0 0;
+      background: #0a070d;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at 50% 32%, rgba(225, 29, 72, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, #1d121a 0%, #070508 78%);
+      justify-content: flex-end;
+      overflow: hidden;
+      perspective: 800px;
+      user-select: none;
     }
     #scene-duel.shake {
-      animation: duelShake 0.22s ease;
+      animation: povShake 0.2s ease;
     }
-    @keyframes duelShake {
+    @keyframes povShake {
       0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-8px, 4px); }
-      50% { transform: translate(8px, -4px); }
-      75% { transform: translate(-5px, -3px); }
+      25% { transform: translate(-10px, 6px); }
+      50% { transform: translate(10px, -6px); }
+      75% { transform: translate(-6px, -4px); }
     }
-    .duel-card {
-      position: relative;
-      width: min(680px, 94vw);
-      padding: 28px 30px;
-      border-radius: 16px;
-      background: rgba(16, 11, 18, 0.88);
-      border: 1.5px solid rgba(212, 175, 55, 0.42);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(225, 29, 72, 0.08);
+    /* 第一人稱石室背景 */
+    .duel-bg-room {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(225, 29, 72, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 42%, #2c1622 0%, #0d0810 68%, #040305 100%);
+      pointer-events: none;
+    }
+    .duel-floor {
+      position: absolute; left: -20%; right: -20%; bottom: -80px; height: 46vh;
+      transform: rotateX(72deg);
+      transform-origin: center bottom;
+      background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.65) 0 4px, transparent 4px 56px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.65) 0 4px, transparent 4px 72px),
+        linear-gradient(#1f1621, #0b070d);
+      pointer-events: none;
+    }
+    /* 畫面頂端對話字幕 HUD */
+    .duel-hud-top {
+      position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+      width: min(740px, 92vw);
+      background: rgba(10, 7, 14, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 12px 20px;
       text-align: center;
-      overflow: hidden;
+      z-index: 20;
+      backdrop-filter: blur(6px);
     }
-    .duel-icon {
-      font-size: 62px;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.65));
-      transition: transform 0.15s ease;
-    }
-    .duel-icon.burning {
-      filter: drop-shadow(0 0 32px rgba(251, 191, 36, 0.95));
-      transform: scale(1.12);
-    }
-    .duel-title {
+    .duel-hud-title {
       font-family: 'Noto Serif TC', serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--gold-soft);
-      margin-bottom: 12px;
-      letter-spacing: 1px;
+      font-size: 18px; font-weight: 700; color: var(--gold-soft); margin-bottom: 4px;
     }
-    .duel-text {
-      font-size: 15px;
-      line-height: 1.75;
-      color: #f3e8d5;
-      margin-bottom: 18px;
-    }
-    .duel-quote {
-      font-family: Georgia, 'Noto Serif TC', serif;
-      font-size: 14px;
-      color: #fda4af;
-      margin-bottom: 18px;
-      line-height: 1.6;
-    }
-    .duel-choices {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    .duel-btn {
-      padding: 11px 24px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: rgba(212, 175, 55, 0.18);
-      color: var(--gold-soft);
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .duel-btn:hover {
-      background: rgba(212, 175, 55, 0.4);
-      transform: translateY(-2px);
-    }
-    .duel-btn.danger {
-      border-color: var(--danger);
-      background: rgba(225, 29, 72, 0.22);
-      color: #fecdd3;
-    }
-    .duel-btn.danger:hover {
-      background: rgba(225, 29, 72, 0.45);
-    }
+    .duel-hud-text { font-size: 14px; color: #f5ebd8; line-height: 1.55; }
     .burn-bar-wrap {
-      width: 100%;
-      max-width: 420px;
-      height: 18px;
-      margin: 0 auto 18px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(251, 191, 36, 0.5);
+      width: 100%; max-width: 380px; height: 14px; margin: 10px auto 0;
+      background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.6); display: none;
     }
     .burn-bar-fill {
-      width: 0%;
-      height: 100%;
+      width: 0%; height: 100%;
       background: linear-gradient(90deg, #f59e0b, #ef4444, #fde047);
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.9);
-      transition: width 0.15s ease;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.9);
+      transition: width 0.14s ease;
     }
-    .burn-btn {
-      padding: 14px 36px;
-      font-size: 17px;
-      font-weight: 700;
-      font-family: 'Noto Serif TC', serif;
-      border-radius: 999px;
-      border: 2px solid #fde047;
-      background: radial-gradient(circle, #f59e0b, #b91c1c);
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 0 30px rgba(245, 158, 11, 0.7);
-      transition: transform 0.08s ease;
-    }
-    .burn-btn:active { transform: scale(0.93); }
-    .spark-flash {
+
+    /* 站在你正前方的奎若 / 佛地魔 SVG 角色 */
+    .quirrell-stage {
       position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.45) 0%, transparent 65%);
-      opacity: 0;
-      transition: opacity 0.18s ease;
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%) scale(1);
+      z-index: 10;
+      cursor: crosshair;
+      transition: transform 0.22s ease, opacity 0.8s ease, filter 0.2s ease;
+      transform-origin: center bottom;
     }
-    .spark-flash.show { opacity: 1; }
+    .quirrell-stage.hit {
+      filter: brightness(2.2) drop-shadow(0 0 36px #fbbf24) !important;
+    }
+    .quirrell-stage.defeated {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.4);
+      filter: brightness(4) blur(10px);
+    }
+
+    /* 第一人稱玩家（哈利）的雙手 */
+    .pov-hands {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 100vw);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 24px;
+      pointer-events: none;
+      z-index: 18;
+      transition: transform 0.12s ease;
+    }
+    .pov-hand {
+      width: 150px; height: 180px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .pov-hands.strike .pov-hand-l {
+      transform: translate(85px, -95px) scale(1.18) rotate(12deg);
+      filter: drop-shadow(0 0 28px #fde047);
+    }
+    .pov-hands.strike .pov-hand-r {
+      transform: translate(-85px, -95px) scale(1.18) rotate(-12deg);
+      filter: drop-shadow(0 0 28px #fde047);
+    }
+
+    /* 金紅閃光層 */
+    .duel-flash {
+      position: absolute; inset: 0; pointer-events: none; z-index: 15;
+      background: radial-gradient(circle at 50% 48%, rgba(253, 224, 71, 0.52) 0%, rgba(239, 68, 68, 0.25) 45%, transparent 72%);
+      opacity: 0; transition: opacity 0.16s ease;
+    }
+    .duel-flash.show { opacity: 1; }
+
+    /* 下方互動按鈕區 */
+    .duel-controls {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 25; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      width: min(640px, 92vw);
+    }
+    .duel-btn {
+      padding: 12px 26px; border-radius: 999px; border: 1.5px solid var(--gold);
+      background: rgba(16, 12, 20, 0.88); color: var(--gold-soft);
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.8); transition: all 0.2s;
+    }
+    .duel-btn:hover { background: rgba(212, 175, 55, 0.32); transform: translateY(-2px); }
+    .duel-btn.danger { border-color: var(--danger); color: #fecdd3; background: rgba(88, 12, 28, 0.88); }
+    .duel-btn.danger:hover { background: rgba(225, 29, 72, 0.65); }
+    .burn-tap-btn {
+      padding: 13px 34px; border-radius: 999px; border: 2px solid #fde047;
+      background: radial-gradient(circle, #f59e0b, #b91c1c);
+      color: #fff; font-size: 16px; font-weight: 700; font-family: 'Noto Serif TC', serif;
+      cursor: pointer; box-shadow: 0 0 32px rgba(245, 158, 11, 0.78);
+    }
+    .burn-tap-btn:active { transform: scale(0.94); }
 
     /* ========== 場景 4：意若思鏡 ========== */
     #scene-mirror {
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column; align-items: center; justify-content: center;
       background: radial-gradient(circle at 50% 35%, #231b14 0%, #09070b 75%);
-      padding: 14px;
-      gap: 10px;
-      overflow-y: auto;
+      padding: 14px; gap: 10px; overflow-y: auto;
     }
-    .mirror-inscription-box {
-      text-align: center;
-      cursor: pointer;
-      padding: 8px 16px;
-      border-radius: 8px;
-      border: 1px solid rgba(212,175,55,0.28);
-      background: rgba(0,0,0,0.35);
-      max-width: 680px;
-      transition: border-color 0.2s;
-    }
+    .mirror-inscription-box { text-align: center; cursor: pointer; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(212,175,55,0.28); background: rgba(0,0,0,0.35); max-width: 680px; }
     .mirror-inscription-box:hover { border-color: var(--gold); }
-    .inscription-text {
-      font-family: 'Cinzel', serif;
-      font-size: 17px;
-      color: var(--gold-soft);
-      letter-spacing: 1.5px;
-    }
-    .inscription-explain {
-      margin-top: 6px;
-      font-size: 13px;
-      color: #e5d8c0;
-      line-height: 1.55;
-      display: none;
-    }
+    .inscription-text { font-family: 'Cinzel', serif; font-size: 17px; color: var(--gold-soft); letter-spacing: 1.5px; }
+    .inscription-explain { margin-top: 6px; font-size: 13px; color: #e5d8c0; line-height: 1.55; display: none; }
     .inscription-explain.show { display: block; }
-
     .mirror-frame {
-      position: relative;
-      width: min(360px, 84vw);
-      height: min(420px, 52vh);
-      padding: 16px;
+      position: relative; width: min(360px, 84vw); height: min(420px, 52vh); padding: 16px;
       border-radius: 185px 185px 18px 18px;
       background: linear-gradient(145deg, #f3d986 0%, #b58922 35%, #6e4f0e 70%, #d4af37 100%);
       box-shadow: 0 22px 60px rgba(0,0,0,0.9), 0 0 38px rgba(212,175,55,0.22);
     }
     .mirror-glass {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 168px 168px 8px 8px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 32% 24%, rgba(255,255,255,0.16) 0%, transparent 45%),
-        linear-gradient(160deg, #1d2228 0%, #101419 52%, #0a0d11 100%);
-      border: 3px solid #2b1d07;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      position: relative; width: 100%; height: 100%; border-radius: 168px 168px 8px 8px; overflow: hidden;
+      background: radial-gradient(circle at 32% 24%, rgba(255,255,255,0.16) 0%, transparent 45%),
+                  linear-gradient(160deg, #1d2228 0%, #101419 52%, #0a0d11 100%);
+      border: 3px solid #2b1d07; display: flex; align-items: center; justify-content: center; text-align: center;
     }
-    .mirror-sheen {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, transparent 20%, rgba(255,255,255,0.08) 42%, transparent 62%);
-      pointer-events: none;
-    }
-    .mirror-vision {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      filter: blur(12px);
-      transform: scale(0.95);
-    }
-    .mirror-vision.reveal {
-      animation: mistReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes mistReveal {
-      0%   { opacity: 0; filter: blur(14px); transform: scale(0.94); }
-      45%  { opacity: 0.65; filter: blur(4px); transform: scale(0.985); }
-      100% { opacity: 1; filter: blur(0px); transform: scale(1); }
-    }
-    .vision-title {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--gold-soft);
-      margin-top: 12px;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.8);
-    }
-    .vision-sub {
-      font-size: 13.5px;
-      color: #e8dcc6;
-      margin-top: 6px;
-      line-height: 1.55;
-      max-width: 260px;
-    }
-    .muggle-alert {
-      font-family: 'Cinzel', sans-serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: #fb7185;
-      text-shadow: 0 0 20px rgba(244,63,94,0.8);
-      letter-spacing: 1px;
-    }
+    .mirror-sheen { position: absolute; inset: 0; background: linear-gradient(125deg, transparent 20%, rgba(255,255,255,0.08) 42%, transparent 62%); pointer-events: none; }
+    .mirror-vision { position: relative; z-index: 2; width: 100%; height: 100%; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; filter: blur(12px); transform: scale(0.95); }
+    .mirror-vision.reveal { animation: mistReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes mistReveal { 0% { opacity: 0; filter: blur(14px); transform: scale(0.94); } 45% { opacity: 0.65; filter: blur(4px); transform: scale(0.985); } 100% { opacity: 1; filter: blur(0px); transform: scale(1); } }
+    .vision-title { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700; color: var(--gold-soft); margin-top: 12px; text-shadow: 0 2px 12px rgba(0,0,0,0.8); }
+    .vision-sub { font-size: 13.5px; color: #e8dcc6; margin-top: 6px; line-height: 1.55; max-width: 260px; }
+    .muggle-alert { font-family: 'Cinzel', sans-serif; font-size: 26px; font-weight: 700; color: #fb7185; text-shadow: 0 0 20px rgba(244,63,94,0.8); letter-spacing: 1px; }
     .stone-orb {
-      width: 82px;
-      height: 104px;
-      border-radius: 46% 54% 48% 52% / 58% 42% 58% 42%;
+      width: 82px; height: 104px; border-radius: 46% 54% 48% 52% / 58% 42% 58% 42%;
       background: radial-gradient(circle at 35% 30%, #ff8a80 0%, #dc2626 42%, #7f1d1d 85%);
       box-shadow: 0 0 42px rgba(239, 68, 68, 0.9), inset 0 0 18px rgba(255,255,255,0.45);
       animation: floatStone 2.6s ease-in-out infinite alternate;
     }
-    @keyframes floatStone {
-      from { transform: translateY(0px); }
-      to   { transform: translateY(-10px); }
-    }
-
-    .mirror-input-bar {
-      display: flex;
-      gap: 8px;
-      width: min(460px, 92vw);
-    }
-    .mirror-input {
-      flex: 1;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(212,175,55,0.5);
-      background: rgba(15, 13, 19, 0.9);
-      color: #f8efe0;
-      font-size: 14px;
-      outline: none;
-    }
-    .mirror-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212,175,55,0.25); }
-    .mirror-submit {
-      padding: 10px 20px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, #c99d2f, #f0d78c);
-      color: #1f1407;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mirror-hint {
-      font-size: 12.5px;
-      color: #cbbba0;
-      text-align: center;
-      max-width: 520px;
-      line-height: 1.5;
-    }
-    .mirror-hint code {
-      color: var(--gold-soft);
-      background: rgba(255,255,255,0.08);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 12px;
-    }
+    @keyframes floatStone { from { transform: translateY(0px); } to { transform: translateY(-10px); } }
+    .mirror-input-bar { display: flex; gap: 8px; width: min(460px, 92vw); }
+    .mirror-input { flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.5); background: rgba(15, 13, 19, 0.9); color: #f8efe0; font-size: 14px; outline: none; }
+    .mirror-submit { padding: 10px 20px; border-radius: 999px; border: none; background: linear-gradient(135deg, #c99d2f, #f0d78c); color: #1f1407; font-weight: 700; cursor: pointer; }
+    .mirror-hint { font-size: 12.5px; color: #cbbba0; text-align: center; max-width: 520px; line-height: 1.5; }
+    .mirror-hint code { color: var(--gold-soft); background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -974,7 +499,6 @@
       <div class="door-leaf door-left"><div class="door-ring"></div></div>
       <div class="door-leaf door-right"><div class="door-ring"></div></div>
     </div>
-
     <div class="intro-overlay" id="intro-overlay">
       <div class="intro-parchment">
         <div class="intro-columns">
@@ -987,7 +511,6 @@
               <p><strong>現在，換你來試試看吧！</strong></p>
             </div>
           </div>
-
           <div class="intro-col-en">
             <div class="intro-heading en">Game Introduction</div>
             <div class="intro-text en">
@@ -999,7 +522,6 @@
           </div>
         </div>
       </div>
-
       <button class="enter-btn" onclick="openDoorAndWalk()">推開古石門</button>
     </div>
   </section>
@@ -1028,7 +550,6 @@
             <button class="lang-tab" onclick="setLang('both', this)">雙語</button>
           </div>
         </div>
-
         <div class="poem-intro">
           <div class="txt-zh">
             危險在前，安全在後，兩個能幫助你，不管你想要什麼。<br>
@@ -1046,67 +567,96 @@
             Now choose, unless you wish to stay here forever:
           </div>
         </div>
-
         <div class="clue-item" onclick="this.classList.toggle('highlighted')">
           <div class="txt-zh"><strong>一、</strong> 無論毒藥藏得多巧，你總會在蕁麻酒的<strong>左邊</strong>找到它。</div>
           <div class="poem-en txt-en" style="display:none;">First, however slyly the poison tries to hide, you will always find some on nettle wine’s left side.</div>
         </div>
-
         <div class="clue-item" onclick="this.classList.toggle('highlighted')">
           <div class="txt-zh"><strong>二、</strong> 排在<strong>兩端</strong>的瓶子裝的東西不同，但如果你想<strong>前進</strong>，它們都不是你的朋友。</div>
           <div class="poem-en txt-en" style="display:none;">Second, different are those who stand at either end, but if you would move onward, neither is your friend.</div>
         </div>
-
         <div class="clue-item" onclick="this.classList.toggle('highlighted')">
           <div class="txt-zh"><strong>三、</strong> 所有瓶子大小各異，<strong>最大</strong>和<strong>最小</strong>的那兩瓶，裡面都沒有藏著毒藥。</div>
           <div class="poem-en txt-en" style="display:none;">Third, as you see clearly, all are different size, neither dwarf nor giant holds death in their insides.</div>
         </div>
-
         <div class="clue-item" onclick="this.classList.toggle('highlighted')">
           <div class="txt-zh"><strong>四、</strong> <strong>左邊數來第二瓶</strong>與<strong>右邊數來第二瓶</strong>，喝起來味道一模一樣。</div>
           <div class="poem-en txt-en" style="display:none;">Fourth, the second left and the second on the right are twins once you taste them, though different at first sight.</div>
         </div>
-
         <button class="hint-btn" onclick="nextHint()">妙麗的提示（逐步推論）</button>
         <div class="hint-box" id="hint-box"></div>
       </div>
     </aside>
-
     <main class="table-stage">
       <div class="fire-arches">
         <div class="arch-badge arch-purple"><span class="flame-dot flame-purple"></span>紫火（退回入口）</div>
         <div class="arch-badge arch-black"><span class="flame-dot flame-black"></span>黑火（前進密室）</div>
       </div>
-
-      <div class="oak-table">
-        <div class="bottles-grid" id="bottles-grid"></div>
-      </div>
-
+      <div class="oak-table"><div class="bottles-grid" id="bottles-grid"></div></div>
       <div class="status-banner" id="status-banner">
         點擊每個瓶子下方的標籤：點一下<strong>劃掉排除</strong>，點兩下<strong>確認鎖定</strong>，再點一次還原。
       </div>
     </main>
   </section>
 
-  <!-- 新場景：奎若 / 佛地魔決鬥（方案 A：原著觸碰灼傷互動） -->
+  <!-- 場景 3.5：第一人稱奎若 / 佛地魔決鬥 -->
   <section id="scene-duel" class="scene">
-    <div class="duel-card">
-      <div class="spark-flash" id="spark-flash"></div>
-      <div class="duel-icon" id="duel-icon">🐍</div>
-      <h2 class="duel-title" id="duel-title">最終對峙：奎若與佛地魔</h2>
-      <div class="duel-text" id="duel-text">
-        奎若緩緩解開紫色的頭巾——他的後腦勺上竟長著一張蒼白、蛇一般的臉孔。
-      </div>
-      <div class="duel-quote" id="duel-quote">
-        「把你口袋裡的魔法石交給我……否則你就得像你父母一樣死去。」
-      </div>
+    <div class="duel-bg-room"></div>
+    <div class="duel-floor"></div>
+    <div class="duel-flash" id="duel-flash"></div>
 
-      <div id="duel-action-area">
-        <div class="duel-choices">
-          <button class="duel-btn danger" onclick="duelBadEnding()">交出魔法石</button>
-          <button class="duel-btn" onclick="startBurnPhase()">拒絕並護住口袋</button>
-        </div>
+    <!-- 頂部對話 HUD -->
+    <div class="duel-hud-top">
+      <div class="duel-hud-title" id="duel-hud-title">最終對峙：奎若與佛地魔</div>
+      <div class="duel-hud-text" id="duel-hud-text">
+        奎若緩緩轉身、解開頭巾，後腦勺露出蒼白蛇臉：「把你口袋裡的魔法石交給我……」
       </div>
+      <div class="burn-bar-wrap" id="burn-bar-wrap">
+        <div class="burn-bar-fill" id="burn-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- 站在你正前方的奎若 / 佛地魔 SVG 角色 -->
+    <div class="quirrell-stage" id="quirrell-stage" onclick="onQuirrellClick()">
+      <svg width="260" height="420" viewBox="0 0 260 420">
+        <!-- 黑色長袍身軀 -->
+        <path d="M130 140 C80 148 45 215 32 420 L228 420 C215 215 180 148 130 140 Z" fill="#18121f" stroke="#2f233b" stroke-width="3"/>
+        <path d="M130 145 L105 420 M130 145 L155 420" stroke="#0d0912" stroke-width="5"/>
+        <!-- 伸出撲來的雙臂 -->
+        <path d="M72 175 L25 260 L48 272 L88 205" fill="#18121f" stroke="#2f233b" stroke-width="2"/>
+        <path d="M188 175 L235 260 L212 272 L172 205" fill="#18121f" stroke="#2f233b" stroke-width="2"/>
+        <!-- 蒼白的臉孔 -->
+        <ellipse cx="130" cy="96" rx="44" ry="52" fill="#e2d9ce" stroke="#9e9285" stroke-width="2"/>
+        <!-- 佛地魔紅眼與蛇縫鼻 -->
+        <ellipse cx="112" cy="86" rx="8" ry="4" fill="#dc2626"/>
+        <ellipse cx="148" cy="86" rx="8" ry="4" fill="#dc2626"/>
+        <circle cx="112" cy="86" r="2" fill="#000"/>
+        <circle cx="148" cy="86" r="2" fill="#000"/>
+        <path d="M124 102 L127 110 M136 102 L133 110" stroke="#4a403a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M110 124 Q130 116 150 124" stroke="#3b2626" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- 灼傷裂痕（打中後顯示） -->
+        <g id="burn-cracks" opacity="0">
+          <path d="M102 68 L118 92 L106 118" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M156 72 L140 98 L158 122" stroke="#fde047" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M128 60 L132 135" stroke="#ef4444" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 第一人稱哈利的雙手 -->
+    <div class="pov-hands" id="pov-hands">
+      <svg class="pov-hand pov-hand-l" viewBox="0 0 120 150">
+        <path d="M22 150 L28 70 Q32 45 48 52 L54 78 L62 42 Q70 36 76 50 L74 80 L84 52 Q92 48 96 62 L90 95 L100 78 Q108 78 106 94 L86 150 Z" fill="#f1c7a5" stroke="#a66f4b" stroke-width="2.5"/>
+      </svg>
+      <svg class="pov-hand pov-hand-r" viewBox="0 0 120 150" style="transform: scaleX(-1);">
+        <path d="M22 150 L28 70 Q32 45 48 52 L54 78 L62 42 Q70 36 76 50 L74 80 L84 52 Q92 48 96 62 L90 95 L100 78 Q108 78 106 94 L86 150 Z" fill="#f1c7a5" stroke="#a66f4b" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <!-- 下方按鈕區 -->
+    <div class="duel-controls" id="duel-controls">
+      <button class="duel-btn danger" onclick="duelBadEnding()">交出魔法石</button>
+      <button class="duel-btn" onclick="startBurnPhase()">拒絕並迎戰！</button>
     </div>
   </section>
 
@@ -1120,24 +670,20 @@
         「我展現的不是你的面容，而是你內心最深的渴望。」
       </div>
     </div>
-
     <div class="mirror-frame">
       <div class="mirror-glass">
         <div class="mirror-sheen"></div>
         <div class="mirror-vision" id="mirror-vision"></div>
       </div>
     </div>
-
     <form class="mirror-input-bar" onsubmit="handleMirrorSubmit(event)">
       <input type="text" class="mirror-input" id="mirror-input" placeholder="凝視鏡面，輸入名字或任何文字…" autocomplete="off" />
       <button type="submit" class="mirror-submit">凝視</button>
     </form>
-
     <div class="mirror-hint">
       可試著輸入：<code>harry potter</code>、<code>ron weasley</code>、<code>hermione granger</code>、<code>albus dumbledore</code>、<code>severus snape</code>，也可以輸入你自己想要的東西！
     </div>
 
-    <!-- 意若思鏡前中英雙語簡介卡片 -->
     <div class="intro-overlay" id="mirror-intro-overlay">
       <div class="intro-parchment">
         <div class="intro-columns">
@@ -1149,7 +695,6 @@
               <p>擊退佛地魔之後，密室恢復了寂靜——現在，就請好好體驗一下這面古老的意若思鏡吧～</p>
             </div>
           </div>
-
           <div class="intro-col-en">
             <div class="intro-heading en">The Mirror of Erised</div>
             <div class="intro-text en">
@@ -1160,7 +705,6 @@
           </div>
         </div>
       </div>
-
       <button class="enter-btn" onclick="dismissMirrorIntro()">凝視意若思鏡</button>
     </div>
   </section>
@@ -1183,6 +727,7 @@
       '步驟 4：最後回到第二條線索，排在兩端的瓶子都不是前進用的，剩下的選項應該就很清楚囉！'
     ];
     let hintIndex = 0;
+    let duelPhase = 'choice'; // choice | fighting | victory | dead
     let burnProgress = 0;
 
     function showScene(id) {
@@ -1207,23 +752,20 @@
       const endGlow = document.getElementById('corridor-end');
       const caption = document.getElementById('walk-caption');
       const world = document.getElementById('corridor-world');
-
       if (target === 'duel') {
         endGlow.className = 'corridor-end to-duel';
-        caption.textContent = '冰涼的藥水護住了你。你穿過毫無溫度的黑火，卻聽見石室深處傳來一陣陰冷的低語…';
+        caption.textContent = '冰涼的藥水護住了你。你穿過毫無溫度的黑火，卻看見石室盡頭站著奎若的背影…';
       } else if (target === 'mirror') {
         endGlow.className = 'corridor-end to-mirror';
-        caption.textContent = '佛地魔的黑霧尖叫著消散在空氣中。石室恢復了平靜，那座巨大的金框古鏡正靜靜佇立在你眼前…';
+        caption.textContent = '佛地魔的黑霧尖叫著消散在空氣中。石室恢復平靜，那座金框古鏡正靜靜佇立在你眼前…';
       } else {
         endGlow.className = 'corridor-end to-table';
         caption.textContent = '推開沉重石門，前方的紫火與黑火轟然燃起，七瓶未知的魔藥正在橡木長桌上等著你…';
       }
-
       world.classList.remove('walking');
       void world.offsetWidth;
       showScene('scene-walk');
       world.classList.add('walking');
-
       setTimeout(() => {
         if (target === 'duel') {
           resetDuelScene();
@@ -1283,14 +825,9 @@
     }
 
     function cycleMark(el) {
-      if (el.classList.contains('confirmed')) {
-        el.classList.remove('confirmed');
-      } else if (el.classList.contains('eliminated')) {
-        el.classList.remove('eliminated');
-        el.classList.add('confirmed');
-      } else {
-        el.classList.add('eliminated');
-      }
+      if (el.classList.contains('confirmed')) el.classList.remove('confirmed');
+      else if (el.classList.contains('eliminated')) { el.classList.remove('eliminated'); el.classList.add('confirmed'); }
+      else el.classList.add('eliminated');
     }
 
     function drinkBottle(id) {
@@ -1312,66 +849,75 @@
       }
     }
 
-    /* ========== 奎若 / 佛地魔決鬥邏輯（方案 A） ========== */
+    /* ========== 第一人稱奎若 / 佛地魔決鬥邏輯 ========== */
     function resetDuelScene() {
+      duelPhase = 'choice';
       burnProgress = 0;
-      document.getElementById('duel-icon').textContent = '🐍';
-      document.getElementById('duel-icon').classList.remove('burning');
-      document.getElementById('duel-title').textContent = '最終對峙：奎若與佛地魔';
-      document.getElementById('duel-text').innerHTML = '奎若緩緩解開紫色的頭巾——他的後腦勺上竟長著一張蒼白、蛇一般的臉孔。';
-      document.getElementById('duel-quote').textContent = '「把你口袋裡的魔法石交給我……否則你就得像你父母一樣死去。」';
-      document.getElementById('duel-action-area').innerHTML = `
-        <div class="duel-choices">
-          <button class="duel-btn danger" onclick="duelBadEnding()">交出魔法石</button>
-          <button class="duel-btn" onclick="startBurnPhase()">拒絕並護住口袋</button>
-        </div>
+      const q = document.getElementById('quirrell-stage');
+      q.className = 'quirrell-stage';
+      q.style.transform = 'translateX(-50%) scale(1)';
+      document.getElementById('burn-cracks').setAttribute('opacity', '0');
+      document.getElementById('burn-bar-wrap').style.display = 'none';
+      document.getElementById('burn-bar-fill').style.width = '0%';
+      document.getElementById('duel-hud-title').textContent = '最終對峙：奎若與佛地魔';
+      document.getElementById('duel-hud-text').textContent = '奎若緩緩轉身、解開頭巾，後腦勺露出蒼白蛇臉：「把你口袋裡的魔法石交給我……」';
+      document.getElementById('duel-controls').innerHTML = `
+        <button class="duel-btn danger" onclick="duelBadEnding()">交出魔法石</button>
+        <button class="duel-btn" onclick="startBurnPhase()">拒絕並迎戰！</button>
       `;
     }
 
     function duelBadEnding() {
-      document.getElementById('duel-icon').textContent = '💀';
-      document.getElementById('duel-title').textContent = '壞結局：黑暗降臨';
-      document.getElementById('duel-text').textContent = '佛地魔奪走了魔法石，重獲永生。霍格華茲再也沒有人能阻止他了……';
-      document.getElementById('duel-quote').textContent = '「明智的選擇，但也太天真了。」';
-      document.getElementById('duel-action-area').innerHTML = `
-        <div class="duel-choices">
-          <button class="duel-btn" onclick="resetDuelScene()">重新選擇</button>
-        </div>
-      `;
+      duelPhase = 'dead';
+      document.getElementById('duel-hud-title').textContent = '壞結局：黑暗降臨';
+      document.getElementById('duel-hud-text').textContent = '佛地魔奪走了魔法石，重獲永生。霍格華茲再也沒有人能阻止他了……';
+      document.getElementById('duel-controls').innerHTML = `<button class="duel-btn" onclick="resetDuelScene()">重新選擇</button>`;
     }
 
     function startBurnPhase() {
+      duelPhase = 'fighting';
       burnProgress = 0;
-      document.getElementById('duel-icon').textContent = '🔥';
-      document.getElementById('duel-title').textContent = '母親的愛護住了你！';
-      document.getElementById('duel-text').textContent = '「抓住他！」佛地魔尖叫著。奎若猛撲上來，但他的皮膚一碰到你的手就瞬間灼傷起泡！快連續點擊抵擋他！';
-      document.getElementById('duel-quote').textContent = '「這是什麼魔法？！我碰不了他！快給我殺了他！」';
-      document.getElementById('duel-action-area').innerHTML = `
-        <div class="burn-bar-wrap"><div class="burn-bar-fill" id="burn-bar-fill"></div></div>
-        <button class="burn-btn" onclick="hitBurn()">抵擋並抓住他的臉！（<span id="burn-pct">0</span>%）</button>
+      document.getElementById('quirrell-stage').style.transform = 'translateX(-50%) scale(1.18)';
+      document.getElementById('burn-bar-wrap').style.display = 'block';
+      document.getElementById('duel-hud-title').textContent = '奎若撲上來了！直接點擊他的臉或按下方按鈕！';
+      document.getElementById('duel-hud-text').textContent = '「抓住他！」佛地魔尖叫著，但你的雙手帶著母親的愛，一碰就會灼傷他！';
+      document.getElementById('duel-controls').innerHTML = `
+        <button class="burn-tap-btn" onclick="hitBurn()">推開並灼傷他！（<span id="burn-pct">0</span>%）</button>
       `;
     }
 
+    function onQuirrellClick() {
+      if (duelPhase === 'fighting') hitBurn();
+    }
+
     function hitBurn() {
-      burnProgress = Math.min(100, burnProgress + 16);
-      const fill = document.getElementById('burn-bar-fill');
+      if (duelPhase !== 'fighting') return;
+      burnProgress = Math.min(100, burnProgress + 15);
+      document.getElementById('burn-bar-fill').style.width = burnProgress + '%';
       const pct = document.getElementById('burn-pct');
-      if (fill) fill.style.width = burnProgress + '%';
       if (pct) pct.textContent = burnProgress;
 
-      // 視覺震動與火花閃光
-      const duelScene = document.getElementById('scene-duel');
-      const flash = document.getElementById('spark-flash');
-      const icon = document.getElementById('duel-icon');
-      duelScene.classList.remove('shake');
-      void duelScene.offsetWidth;
-      duelScene.classList.add('shake');
+      // 顯示臉上灼傷裂痕，隨進度變亮
+      document.getElementById('burn-cracks').setAttribute('opacity', (burnProgress / 100).toFixed(2));
+
+      // 第一人稱雙手向前揮擊 + 畫面震動 + 金光閃爍
+      const hands = document.getElementById('pov-hands');
+      const scene = document.getElementById('scene-duel');
+      const flash = document.getElementById('duel-flash');
+      const q = document.getElementById('quirrell-stage');
+
+      hands.classList.add('strike');
       flash.classList.add('show');
-      icon.classList.add('burning');
+      q.classList.add('hit');
+      scene.classList.remove('shake');
+      void scene.offsetWidth;
+      scene.classList.add('shake');
+
       setTimeout(() => {
+        hands.classList.remove('strike');
         flash.classList.remove('show');
-        icon.classList.remove('burning');
-      }, 170);
+        q.classList.remove('hit');
+      }, 140);
 
       if (burnProgress >= 100) {
         duelVictory();
@@ -1379,13 +925,12 @@
     }
 
     function duelVictory() {
-      document.getElementById('duel-icon').textContent = '✨';
-      document.getElementById('duel-title').textContent = '成功擊退佛地魔！';
-      document.getElementById('duel-text').textContent = '耀眼的金光吞沒了奎若的身軀，他化為灰燼。一團漆黑的霧影發出刺耳尖叫，穿過你的身體逃入夜空……';
-      document.getElementById('duel-quote').textContent = '一切終於平靜下來。你轉過身，望向那面靜靜矗立的意若思鏡。';
-      document.getElementById('duel-action-area').innerHTML = `
-        <button class="enter-btn" onclick="runWalkTransition('mirror')">走向意若思鏡</button>
-      `;
+      duelPhase = 'victory';
+      const q = document.getElementById('quirrell-stage');
+      q.classList.add('defeated');
+      document.getElementById('duel-hud-title').textContent = '成功擊退佛地魔！';
+      document.getElementById('duel-hud-text').textContent = '耀眼的金光吞沒了奎若的身軀，黑霧發出尖叫逃離石室。一切終於恢復平靜……';
+      document.getElementById('duel-controls').innerHTML = `<button class="enter-btn" onclick="runWalkTransition('mirror')">走向意若思鏡</button>`;
     }
 
     /* ========== 意若思鏡邏輯 ========== */
@@ -1396,20 +941,13 @@
       document.getElementById('mirror-input').value = '';
       document.getElementById('inscription-explain').classList.remove('show');
     }
-
     function goToMirror() {
       resetMirrorBlank();
       document.getElementById('mirror-intro-overlay').classList.remove('hidden');
       showScene('scene-mirror');
     }
-
-    function dismissMirrorIntro() {
-      document.getElementById('mirror-intro-overlay').classList.add('hidden');
-    }
-
-    function toggleInscription() {
-      document.getElementById('inscription-explain').classList.toggle('show');
-    }
+    function dismissMirrorIntro() { document.getElementById('mirror-intro-overlay').classList.add('hidden'); }
+    function toggleInscription() { document.getElementById('inscription-explain').classList.toggle('show'); }
 
     function handleMirrorSubmit(e) {
       e.preventDefault();
@@ -1417,57 +955,25 @@
       if (!raw) return;
       const text = raw.toLowerCase();
       const v = document.getElementById('mirror-vision');
-
       v.classList.remove('reveal');
       void v.offsetWidth;
-
       const hasStone = text.includes('stone');
       const hasNotUse = /\bnot\s+use\b/.test(text);
-
-      // 無提示魔法石隱藏彩蛋（檢查 stone + not use）
       if (hasStone && hasNotUse) {
-        v.innerHTML = `
-          <div class="stone-orb"></div>
-          <div class="vision-title">魔法石出現了</div>
-          <div class="vision-sub">因為你只想找到它，而不是為了私慾去使用它。</div>
-        `;
+        v.innerHTML = `<div class="stone-orb"></div><div class="vision-title">魔法石出現了</div><div class="vision-sub">因為你只想找到它，而不是為了私慾去使用它。</div>`;
       } else if (text === 'harry potter') {
-        v.innerHTML = `
-          <div style="font-size:56px;">👨‍👩‍👦</div>
-          <div class="vision-title">Harry Potter</div>
-          <div class="vision-sub">詹姆與莉莉微笑著站在身旁，溫暖的雙手輕輕搭在他的肩上。</div>
-        `;
+        v.innerHTML = `<div style="font-size:56px;">👨‍👩‍👦</div><div class="vision-title">Harry Potter</div><div class="vision-sub">詹姆與莉莉微笑著站在身旁，溫暖的雙手輕輕搭在他的肩上。</div>`;
       } else if (text === 'ron weasley') {
-        v.innerHTML = `
-          <div style="font-size:56px;">🏆</div>
-          <div class="vision-title">Ron Weasley</div>
-          <div class="vision-sub">手捧閃亮的學院盃與魁地奇獎盃，成為全場歡呼的焦點。</div>
-        `;
+        v.innerHTML = `<div style="font-size:56px;">🏆</div><div class="vision-title">Ron Weasley</div><div class="vision-sub">手捧閃亮的學院盃與魁地奇獎盃，成為全場歡呼的焦點。</div>`;
       } else if (text === 'hermione granger') {
-        v.innerHTML = `
-          <div style="font-size:54px;">📜✨</div>
-          <div class="vision-title">Hermione Granger</div>
-          <div class="vision-sub">O.W.Ls 羊皮紙上閃耀著一排滿分的「O（Outstanding）」金印。</div>
-        `;
+        v.innerHTML = `<div style="font-size:54px;">📜✨</div><div class="vision-title">Hermione Granger</div><div class="vision-sub">O.W.Ls 羊皮紙上閃耀著一排滿分的「O（Outstanding）」金印。</div>`;
       } else if (text === 'albus dumbledore') {
-        v.innerHTML = `
-          <div style="font-size:56px;">🧦</div>
-          <div class="vision-title">Albus Dumbledore</div>
-          <div class="vision-sub">一雙厚實、溫暖、色彩繽紛的羊毛襪（人永遠嫌襪子不夠多）。</div>
-        `;
+        v.innerHTML = `<div style="font-size:56px;">🧦</div><div class="vision-title">Albus Dumbledore</div><div class="vision-sub">一雙厚實、溫暖、色彩繽紛的羊毛襪（人永遠嫌襪子不夠多）。</div>`;
       } else if (text === 'severus snape') {
-        v.innerHTML = `
-          <div style="font-size:56px;">🦌💚</div>
-          <div class="vision-title">Lily Evans</div>
-          <div class="vision-sub">銀白色的牝鹿護法靜靜走過微光森林，映出他心中最深的思念。</div>
-        `;
+        v.innerHTML = `<div style="font-size:56px;">🦌💚</div><div class="vision-title">Lily Evans</div><div class="vision-sub">銀白色的牝鹿護法靜靜走過微光森林，映出他心中最深的思念。</div>`;
       } else {
-        v.innerHTML = `
-          <div class="muggle-alert">HAHA you are a muggle</div>
-          <div class="vision-sub">鏡面一陣惡作劇般地閃爍，什麼渴望也沒出現！</div>
-        `;
+        v.innerHTML = `<div class="muggle-alert">HAHA you are a muggle</div><div class="vision-sub">鏡面一陣惡作劇般地閃爍，什麼渴望也沒出現！</div>`;
       }
-
       v.classList.add('reveal');
     }
 
@@ -1488,7 +994,6 @@
       showScene('scene-title');
     }
 
-    // 初始化
     renderBottles();
   </script>
 </body>
