@@ -85,7 +85,42 @@
     }
     .scene.active { display: flex; }
 
-    /* ========== 場景 1：雙扇古石門開場 ========== */
+    /* ========== 場景 0：正中央大標題開場 ========== */
+    #scene-title {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #24192b 0%, #09080c 74%);
+    }
+    .hero-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(28px, 4.6vw, 54px);
+      font-weight: 700;
+      color: var(--gold-soft);
+      letter-spacing: 3px;
+      text-shadow: 0 0 32px rgba(212, 175, 55, 0.55), 0 4px 16px rgba(0, 0, 0, 0.9);
+      animation: titleFadeIn 1.4s ease forwards;
+    }
+    .hero-subtitle {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(14px, 1.8vw, 21px);
+      color: #dfd0b2;
+      letter-spacing: 2px;
+      margin-top: 12px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: titleFadeIn 1.4s ease 0.35s forwards;
+    }
+    @keyframes titleFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== 場景 1：雙扇古石門 + 遊戲簡介 ========== */
     #scene-door {
       align-items: center;
       justify-content: center;
@@ -148,7 +183,7 @@
     .door-frame.open .door-left { transform: rotateY(-108deg); }
     .door-frame.open .door-right { transform: rotateY(108deg); }
 
-    /* 開場半透明羊皮紙簡介卡片 */
+    /* 共用半透明羊皮紙簡介卡片（開場石門 & 意若思鏡前） */
     .intro-overlay {
       position: absolute;
       z-index: 12;
@@ -170,7 +205,7 @@
       width: min(820px, 94vw);
       max-height: 70vh;
       overflow-y: auto;
-      background: linear-gradient(155deg, rgba(247, 236, 210, 0.91) 0%, rgba(234, 214, 170, 0.89) 55%, rgba(223, 195, 141, 0.89) 100%);
+      background: linear-gradient(155deg, rgba(247, 236, 210, 0.92) 0%, rgba(234, 214, 170, 0.9) 55%, rgba(223, 195, 141, 0.9) 100%);
       color: var(--ink);
       border: 2px solid #9d7b47;
       border-radius: 12px;
@@ -252,7 +287,7 @@
       transform: translateZ(-520px);
     }
     .corridor-world.walking {
-      animation: walkForward 2.6s ease-in-out forwards;
+      animation: walkForward 2.8s ease-in-out forwards;
     }
     @keyframes walkForward {
       0%   { transform: translateZ(-540px) translateY(0px); }
@@ -316,11 +351,14 @@
       bottom: 36px;
       left: 50%;
       transform: translateX(-50%);
+      max-width: min(760px, 90vw);
+      text-align: center;
       font-family: 'Noto Serif TC', serif;
       font-size: 18px;
+      line-height: 1.6;
       color: var(--gold-soft);
-      letter-spacing: 2px;
-      text-shadow: 0 2px 12px #000;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 14px #000;
       z-index: 5;
     }
 
@@ -788,8 +826,15 @@
     </div>
   </header>
 
+  <!-- 場景 0：正中央大標題開場 -->
+  <section id="scene-title" class="scene active">
+    <h1 class="hero-title">石內卜的魔藥謎題 & 意若思鏡</h1>
+    <div class="hero-subtitle">Snape’s Potion Puzzle &amp; The Mirror of Erised</div>
+    <button class="enter-btn" onclick="enterDoorIntro()">開始遊戲</button>
+  </section>
+
   <!-- 場景 1：雙扇古石門 + 半透明羊皮紙雙語簡介 -->
-  <section id="scene-door" class="scene active">
+  <section id="scene-door" class="scene">
     <div class="door-frame" id="door-frame">
       <div class="door-behind">穿過石門…</div>
       <div class="door-leaf door-left"><div class="door-ring"></div></div>
@@ -834,7 +879,7 @@
       <div class="corridor-wall-r"></div>
       <div class="corridor-end to-table" id="corridor-end"></div>
     </div>
-    <div class="walk-caption" id="walk-caption">正在走近橡木長桌…</div>
+    <div class="walk-caption" id="walk-caption"></div>
   </section>
 
   <!-- 場景 3：魔藥謎題主場景 -->
@@ -911,7 +956,7 @@
     </main>
   </section>
 
-  <!-- 場景 4：意若思鏡 -->
+  <!-- 場景 4：意若思鏡 + 鏡前簡介卡片 -->
   <section id="scene-mirror" class="scene">
     <div class="mirror-inscription-box" onclick="toggleInscription()">
       <div class="inscription-text">Erised stra ehru oyt ube cafru oyt on wohsi</div>
@@ -936,6 +981,33 @@
 
     <div class="mirror-hint">
       可試著輸入：<code>harry potter</code>、<code>ron weasley</code>、<code>hermione granger</code>、<code>albus dumbledore</code>、<code>severus snape</code>，也可以輸入你自己想要的東西！
+    </div>
+
+    <!-- 意若思鏡前中英雙語簡介卡片 -->
+    <div class="intro-overlay" id="mirror-intro-overlay">
+      <div class="intro-parchment">
+        <div class="intro-columns">
+          <div class="intro-col-zh">
+            <div class="intro-heading">意若思鏡</div>
+            <div class="intro-text">
+              <p>意若思鏡是《哈利波特》系列中一面古老的魔法鏡，能映照出凝視者內心深處最迫切、最強烈的渴望。</p>
+              <p>它不會顯示事實或未來，也不算實用的魔法工具；據阿不思·鄧不利多所說，只有世上最快樂、心滿意足的人，才會在鏡中看見自己的原本模樣。</p>
+              <p>在原著中，哈利在穿越黑火後遇到了佛地魔並與之決戰；但在此遊戲中，並沒有納入佛地魔，所以就請好好體驗一下意若思鏡吧～</p>
+            </div>
+          </div>
+
+          <div class="intro-col-en">
+            <div class="intro-heading en">The Mirror of Erised</div>
+            <div class="intro-text en">
+              <p>The Mirror of Erised is an ancient magical mirror in the <em>Harry Potter</em> series that reveals the deepest, most desperate desire of whoever stands before it.</p>
+              <p>It shows neither truth nor the future, nor is it a practical tool; according to Albus Dumbledore, the happiest person on earth would look into the mirror and see only themselves, exactly as they are.</p>
+              <p>In the book, Harry passes through the black fire and confronts Voldemort in the final battle. In this game, however, Voldemort is not included—so please take your time and enjoy exploring the Mirror of Erised!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="enter-btn" onclick="dismissMirrorIntro()">凝視意若思鏡</button>
     </div>
   </section>
 
@@ -965,6 +1037,12 @@
       document.getElementById('btn-toggle-scroll').style.display = (id === 'scene-puzzle') ? 'inline-block' : 'none';
     }
 
+    function enterDoorIntro() {
+      document.getElementById('intro-overlay').classList.remove('hidden');
+      document.getElementById('door-frame').classList.remove('open');
+      showScene('scene-door');
+    }
+
     function openDoorAndWalk() {
       const overlay = document.getElementById('intro-overlay');
       const frame = document.getElementById('door-frame');
@@ -978,7 +1056,9 @@
       const caption = document.getElementById('walk-caption');
       const world = document.getElementById('corridor-world');
       endGlow.className = 'corridor-end ' + (target === 'mirror' ? 'to-mirror' : 'to-table');
-      caption.textContent = target === 'mirror' ? '穿過黑色火焰，走向意若思鏡…' : '正在走近橡木長桌…';
+      caption.textContent = target === 'mirror'
+        ? '冰涼的藥水護住了你。你穿過毫無溫度的黑火，看見一座巨大的金框古鏡，正靜靜映著幽暗的石室…'
+        : '推開沉重石門，前方的紫火與黑火轟然燃起，七瓶未知的魔藥正在橡木長桌上等著你…';
 
       world.classList.remove('walking');
       void world.offsetWidth;
@@ -991,7 +1071,7 @@
         } else {
           showScene('scene-puzzle');
         }
-      }, 2600);
+      }, 2800);
     }
 
     function toggleScroll() {
@@ -1081,7 +1161,12 @@
 
     function goToMirror() {
       resetMirrorBlank();
+      document.getElementById('mirror-intro-overlay').classList.remove('hidden');
       showScene('scene-mirror');
+    }
+
+    function dismissMirrorIntro() {
+      document.getElementById('mirror-intro-overlay').classList.add('hidden');
     }
 
     function toggleInscription() {
@@ -1153,6 +1238,7 @@
       document.getElementById('hint-box').style.display = 'none';
       document.getElementById('door-frame').classList.remove('open');
       document.getElementById('intro-overlay').classList.remove('hidden');
+      document.getElementById('mirror-intro-overlay').classList.remove('hidden');
       document.querySelectorAll('.clue-item').forEach(c => c.classList.remove('highlighted'));
       document.getElementById('status-banner').className = 'status-banner';
       document.getElementById('status-banner').innerHTML = '點擊每個瓶子下方的標籤：點一下<strong>劃掉排除</strong>，點兩下<strong>確認鎖定</strong>，再點一次還原。';
@@ -1160,7 +1246,7 @@
       document.getElementById('btn-toggle-scroll').textContent = '收起卷軸';
       renderBottles();
       resetMirrorBlank();
-      showScene('scene-door');
+      showScene('scene-title');
     }
 
     // 初始化
