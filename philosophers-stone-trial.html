@@ -78,7 +78,7 @@
     }
     @keyframes titleFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ========== 場景 1：雙扇古石門 + 遊戲簡介 ========== */
+    /* ========== 場景 1：雙扇古石門 + 遊戲簡介 + 巫師登錄卡 ========== */
     #scene-door { align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #2a212e 0%, #09080c 72%); perspective: 1200px; }
     .door-frame {
       position: relative; width: min(560px, 90vw); height: min(620px, 82vh);
@@ -103,15 +103,16 @@
     .door-frame.open .door-right { transform: rotateY(108deg); }
 
     .intro-overlay {
-      position: absolute; z-index: 12; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 20px; gap: 18px; transition: opacity 0.55s ease, transform 0.55s ease;
+      position: absolute; z-index: 45; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; gap: 16px; transition: opacity 0.55s ease, transform 0.55s ease;
+      background: rgba(6, 4, 10, 0.55); backdrop-filter: blur(4px);
     }
     .intro-overlay.hidden { opacity: 0; transform: translateY(-16px) scale(0.97); pointer-events: none; }
     .intro-parchment {
-      width: min(820px, 94vw); max-height: 70vh; overflow-y: auto;
-      background: linear-gradient(155deg, rgba(247, 236, 210, 0.92) 0%, rgba(234, 214, 170, 0.9) 55%, rgba(223, 195, 141, 0.9) 100%);
+      width: min(840px, 94vw); max-height: 74vh; overflow-y: auto;
+      background: linear-gradient(155deg, rgba(247, 236, 210, 0.94) 0%, rgba(234, 214, 170, 0.93) 55%, rgba(223, 195, 141, 0.92) 100%);
       color: var(--ink); border: 2px solid #9d7b47; border-radius: 12px; padding: 22px 26px;
-      box-shadow: 0 18px 46px rgba(0,0,0,0.75), inset 0 0 28px rgba(120, 82, 32, 0.28); backdrop-filter: blur(4px);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.75), inset 0 0 28px rgba(120, 82, 32, 0.28);
     }
     .intro-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     @media (max-width: 740px) {
@@ -120,10 +121,32 @@
     }
     .intro-heading { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 700; color: #3a1f0b; margin-bottom: 10px; }
     .intro-heading.en { font-family: Georgia, 'Times New Roman', serif; }
-    .intro-text { font-size: 14px; line-height: 1.7; color: #241409; }
-    .intro-text p + p { margin-top: 10px; }
-    .intro-text.en { font-family: Georgia, 'Times New Roman', serif; font-size: 13.5px; line-height: 1.65; }
+    .intro-text { font-size: 14px; line-height: 1.68; color: #241409; }
+    .intro-text p + p { margin-top: 8px; }
+    .intro-text ul { padding-left: 18px; margin-top: 6px; }
+    .intro-text li { margin-bottom: 6px; }
+    .intro-text.en { font-family: Georgia, 'Times New Roman', serif; font-size: 13.5px; line-height: 1.62; }
     .intro-col-en { border-left: 1px dashed rgba(31,18,9,0.28); padding-left: 22px; }
+    .intro-divider { margin: 16px 0; border: none; border-top: 1px solid rgba(58, 31, 11, 0.28); }
+
+    /* 巫師登錄卡 */
+    .wizard-reg-box {
+      margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(58, 31, 11, 0.35);
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+    }
+    .reg-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 220px; }
+    .reg-label { font-size: 13px; font-weight: 700; color: #3a1f0b; }
+    .reg-input {
+      padding: 8px 12px; border-radius: 8px; border: 1.5px solid #8c6a38;
+      background: rgba(255,255,255,0.75); color: #1f1209; font-size: 14px; outline: none;
+    }
+    .reg-input:focus { border-color: #472811; background: #fff; }
+    .pronoun-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pronoun-btn {
+      padding: 7px 12px; border-radius: 8px; border: 1.5px solid #8c6a38;
+      background: rgba(255,255,255,0.55); color: #2b180b; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .pronoun-btn.active { background: #3a1f0b; color: #f7ecd2; border-color: #3a1f0b; }
 
     .enter-btn {
       background: linear-gradient(135deg, #c99d2f, #f0d78c, #b58922); color: #1f1407; border: none;
@@ -290,7 +313,7 @@
       position: absolute;
       left: calc(50% + 52px);
       bottom: 51%;
-      max-width: 295px;
+      max-width: 310px;
       background: rgba(250, 244, 230, 0.97);
       color: #1f1209;
       border: 2px solid #8c6a38;
@@ -403,7 +426,7 @@
     .choke-hands.show { opacity: 1; }
     .choke-hand-l, .choke-hand-r {
       position: absolute; bottom: 26%; width: 140px; height: 180px;
-      animation: chokeGrip 0.5s infinite alternate ease-in-out;
+      animation: chokeGrip 0.45s infinite alternate ease-in-out;
     }
     .choke-hand-l { left: 16%; }
     .choke-hand-r { right: 16%; transform: scaleX(-1); }
@@ -504,7 +527,7 @@
     .mirror-input-bar { display: flex; gap: 8px; width: min(460px, 92vw); }
     .mirror-input { flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.5); background: rgba(15, 13, 19, 0.9); color: #f8efe0; font-size: 14px; outline: none; }
     .mirror-submit { padding: 10px 20px; border-radius: 999px; border: none; background: linear-gradient(135deg, #c99d2f, #f0d78c); color: #1f1407; font-weight: 700; cursor: pointer; }
-    .mirror-hint { font-size: 12.5px; color: #cbbba0; text-align: center; max-width: 520px; line-height: 1.5; }
+    .mirror-hint { font-size: 12.5px; color: #cbbba0; text-align: center; max-width: 560px; line-height: 1.6; }
     .mirror-hint code { color: var(--gold-soft); background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
   </style>
 </head>
@@ -515,6 +538,7 @@
     <div class="topbar-title">魔法石的最終試煉</div>
     <div class="topbar-actions">
       <button class="nav-btn" id="btn-toggle-scroll" onclick="toggleScroll()" style="display:none;">收起卷軸</button>
+      <button class="nav-btn" onclick="goToDuelFromNav()">奎若對決</button>
       <button class="nav-btn" onclick="goToMirror()">意若思鏡</button>
       <button class="nav-btn primary" onclick="restartGame()">重新開始遊戲</button>
     </div>
@@ -528,7 +552,7 @@
     <button class="enter-btn" onclick="enterDoorIntro()">開始遊戲</button>
   </section>
 
-  <!-- 場景 1：雙扇古石門 + 遊戲簡介 -->
+  <!-- 場景 1：雙扇古石門 + 遊戲簡介 + 巫師登錄卡 -->
   <section id="scene-door" class="scene">
     <div class="door-frame" id="door-frame">
       <div class="door-behind">穿過石門…</div>
@@ -542,18 +566,30 @@
             <div class="intro-heading">遊戲簡介</div>
             <div class="intro-text">
               <p>石內卜的魔藥謎題是《哈利波特：神秘的魔法石》小說裡守護魔法石的最後一道關卡（電影版中刪除了這段），由賽佛勒斯·石內卜設下，必須靠純邏輯推理而非魔法解開。</p>
-              <p>多數巫師習慣依賴咒語，卻常忽略邏輯推理；石內卜用這題把不少自以為是的巫師擋在門外，也順便展現他在魔藥與邏輯上的底子。</p>
-              <p>在小說中，妙麗靠邏輯推導出正確喝法，讓哈利能獨自穿過黑火面對最終考驗，自己則喝下折返藥水回去求援。</p>
-              <p><strong>現在，換你來試試看吧！</strong></p>
+              <p>在小說中，妙麗靠邏輯推導出正確喝法，讓哈利能獨自穿過黑火面對最終考驗。<strong>現在，換你來試試看吧！</strong></p>
             </div>
           </div>
           <div class="intro-col-en">
             <div class="intro-heading en">Game Introduction</div>
             <div class="intro-text en">
-              <p>Snape’s potion puzzle is the final obstacle guarding the Philosopher’s Stone in the <em>Harry Potter and the Philosopher’s Stone</em> novel (a scene left out of the film). Set by Severus Snape, it can only be solved through pure logic, not magic.</p>
-              <p>Most wizards rely heavily on spells and often overlook logical reasoning; Snape used this riddle to keep overconfident wizards out, while showing off his mastery of both potions and logic.</p>
-              <p>In the book, Hermione deduced the correct solution, allowing Harry to pass through the black fire alone to face the final challenge, while she drank the potion that sent her back for help.</p>
-              <p><strong>Now, it’s your turn to try!</strong></p>
+              <p>Snape’s potion puzzle is the final obstacle guarding the Philosopher’s Stone in the <em>Harry Potter and the Philosopher’s Stone</em> novel (left out of the film). Set by Severus Snape, it can only be solved through pure logic, not magic.</p>
+              <p>In the book, Hermione deduced the solution so Harry could pass through the black fire alone. <strong>Now, it’s your turn!</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 巫師名字與性別／稱謂選擇 -->
+        <div class="wizard-reg-box">
+          <div class="reg-group">
+            <label class="reg-label" for="player-name-input">你的巫師名字 / Your Name（選填）：</label>
+            <input type="text" id="player-name-input" class="reg-input" placeholder="例如：Alex、林小哈（留白則預設稱呼）" maxlength="24" />
+          </div>
+          <div class="reg-group">
+            <span class="reg-label">選擇稱謂 / Pronoun：</span>
+            <div class="pronoun-tabs">
+              <button type="button" class="pronoun-btn active" onclick="selectPronoun('male', this)">男巫 Wizard</button>
+              <button type="button" class="pronoun-btn" onclick="selectPronoun('female', this)">女巫 Witch</button>
+              <button type="button" class="pronoun-btn" onclick="selectPronoun('neutral', this)">不指定 Neutral</button>
             </div>
           </div>
         </div>
@@ -648,7 +684,7 @@
           <!-- 黑色長袍身軀 -->
           <path d="M130 140 C80 148 45 215 32 420 L228 420 C215 215 180 148 130 140 Z" fill="#18121f" stroke="#2f233b" stroke-width="3"/>
           <path d="M130 145 L105 420 M130 145 L155 420" stroke="#0d0912" stroke-width="5"/>
-          <!-- 頭顱底色（正面或佛地魔露出時可見） -->
+          <!-- 頭顱底色 -->
           <ellipse cx="130" cy="96" rx="44" ry="52" fill="#e2d9ce" stroke="#9e9285" stroke-width="2"/>
           <!-- 奎若正面五官 -->
           <g id="quirrell-face" style="display:none;">
@@ -698,7 +734,7 @@
         </svg>
       </div>
 
-      <!-- 第一人稱哈利的雙手 -->
+      <!-- 第一人稱玩家的雙手 -->
       <div class="pov-hands" id="pov-hands">
         <svg class="pov-hand pov-hand-l" viewBox="0 0 120 150">
           <path d="M22 150 L28 70 Q32 45 48 52 L54 78 L62 42 Q70 36 76 50 L74 80 L84 52 Q92 48 96 62 L90 95 L100 78 Q108 78 106 94 L86 150 Z" fill="#f1c7a5" stroke="#a66f4b" stroke-width="2.5"/>
@@ -716,6 +752,54 @@
     <div class="choke-vignette" id="choke-vignette"></div>
     <!-- 金紅閃光層 -->
     <div class="duel-flash" id="duel-flash"></div>
+
+    <!-- 戰前雙語簡介 & 戰鬥說明 -->
+    <div class="intro-overlay" id="duel-intro-overlay">
+      <div class="intro-parchment">
+        <div class="intro-columns">
+          <div class="intro-col-zh">
+            <div class="intro-heading">最終對決：石室中的背影</div>
+            <div class="intro-text">
+              <p>你喝下那瓶冰涼的魔藥，穿過了毫無溫度的黑色火焰。</p>
+              <p>密室比想像中更安靜，空氣裡瀰漫著陳舊石頭與微弱焦味的氣息。盡頭佇立著那面金框古鏡——意若思鏡，而鏡子前站著一個裹著紫色頭巾、背對著你的熟悉身影。</p>
+              <p>這裡沒有魔法可以依靠，只有你自己的勇氣與反應。<strong>準備好面對真相了嗎？</strong></p>
+            </div>
+          </div>
+          <div class="intro-col-en">
+            <div class="intro-heading en">The Final Confrontation</div>
+            <div class="intro-text en">
+              <p>You drank the icy potion and stepped safely through the cold, black flames.</p>
+              <p>The chamber is eerily silent, smelling faintly of damp stone and ash. At the far end stands the tall, golden-framed Mirror of Erised—and before it, a familiar figure in a purple turban, his back turned to you.</p>
+              <p>No spell will save you here—only your courage and quick reflexes. <strong>Are you ready to face the truth?</strong></p>
+            </div>
+          </div>
+        </div>
+        <hr class="intro-divider" />
+        <div class="intro-columns">
+          <div class="intro-col-zh">
+            <div class="intro-heading">戰鬥說明</div>
+            <div class="intro-text">
+              <ul>
+                <li><strong>你的抉擇</strong>：面對眼前的狀況，你所做的每一個決定，都將導向不同的結局。</li>
+                <li><strong>連續點擊</strong>：若對手撲過來試圖窒息你，請<strong>快速連續點擊畫面中的奎若，或下方的攻擊按鈕</strong>，推開他並灼傷他。</li>
+                <li><strong>勝敗條件</strong>：過程中你的「窒息危險」會不斷上升並讓畫面逐漸模糊。必須在窒息前，把「灼傷進度」推滿 <strong>100%</strong> 才能存活！</li>
+              </ul>
+            </div>
+          </div>
+          <div class="intro-col-en">
+            <div class="intro-heading en">How to Fight</div>
+            <div class="intro-text en">
+              <ul>
+                <li><strong>Your Choice:</strong> Every decision you make in the chamber will lead to a different outcome.</li>
+                <li><strong>Tap Rapidly:</strong> If your opponent lunges to choke you, <strong>rapidly click Quirrell or tap the attack button</strong> to push him back and burn him.</li>
+                <li><strong>Win or Lose:</strong> Your suffocation bar rises automatically and blurs your vision. Reach <strong>100% Burn</strong> before you lose consciousness to survive!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="enter-btn" onclick="dismissDuelIntro()">踏入密室 / Step into the Chamber</button>
+    </div>
 
     <!-- 雙向進度條 HUD -->
     <div class="duel-bars-hud" id="duel-bars-hud">
@@ -745,7 +829,7 @@
     <div class="duel-blackout" id="duel-blackout">
       <div class="blackout-en" id="blackout-en"></div>
       <div class="blackout-zh" id="blackout-zh"></div>
-      <button class="duel-btn" id="blackout-btn" onclick="resetDuelScene()">重試這一關 / Try Again</button>
+      <button class="duel-btn" id="blackout-btn" onclick="retryDuelDirectly()">重試對決 / Retry Duel</button>
     </div>
   </section>
 
@@ -770,7 +854,8 @@
       <button type="submit" class="mirror-submit">凝視</button>
     </form>
     <div class="mirror-hint">
-      可試著輸入：<code>harry potter</code>、<code>ron weasley</code>、<code>hermione granger</code>、<code>albus dumbledore</code>、<code>severus snape</code>，也可以輸入你自己想要的東西！
+      你也可以輸入<strong>自己的名字</strong>試試看！<br>
+      其他可試著輸入：<code>harry potter</code>、<code>ron weasley</code>、<code>hermione granger</code>、<code>albus dumbledore</code>、<code>severus snape</code>
     </div>
 
     <div class="intro-overlay" id="mirror-intro-overlay">
@@ -817,10 +902,35 @@
     ];
     let hintIndex = 0;
 
+    // 玩家名字與稱謂狀態
+    let playerName = '';
+    let playerPronoun = 'male'; // 'male' | 'female' | 'neutral'
+
     let duelPhase = 'back';
     let burnProgress = 0;
     let chokeProgress = 0;
     let chokeTimer = null;
+
+    function selectPronoun(p, btn) {
+      playerPronoun = p;
+      document.querySelectorAll('.pronoun-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function getDisplayNameEn() {
+      return playerName.trim() ? playerName.trim() : 'young wizard';
+    }
+    function getDisplayNameZh() {
+      return playerName.trim() ? playerName.trim() : '年輕的巫師';
+    }
+    function getPronounWords() {
+      if (playerPronoun === 'female') {
+        return { enNoun: 'girl', enCmd: 'SEIZE HER!', zhNoun: '女孩', zhCmd: '抓住她！' };
+      } else if (playerPronoun === 'neutral') {
+        return { enNoun: 'child', enCmd: 'SEIZE THEM!', zhNoun: '孩子', zhCmd: '抓住他！' };
+      }
+      return { enNoun: 'boy', enCmd: 'SEIZE HIM!', zhNoun: '男孩', zhCmd: '抓住他！' };
+    }
 
     function showScene(id) {
       document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
@@ -837,6 +947,7 @@
     }
 
     function openDoorAndWalk() {
+      playerName = document.getElementById('player-name-input').value.trim();
       document.getElementById('intro-overlay').classList.add('hidden');
       document.getElementById('door-frame').classList.add('open');
       setTimeout(() => runWalkTransition('table'), 1100);
@@ -862,7 +973,7 @@
       world.classList.add('walking');
       setTimeout(() => {
         if (target === 'duel') {
-          resetDuelScene();
+          resetDuelScene(true);
           showScene('scene-duel');
         } else if (target === 'mirror') {
           goToMirror();
@@ -870,6 +981,13 @@
           showScene('scene-puzzle');
         }
       }, 2800);
+    }
+
+    function goToDuelFromNav() {
+      playerName = document.getElementById('player-name-input').value.trim() || playerName;
+      stopChokeTimer();
+      resetDuelScene(true);
+      showScene('scene-duel');
     }
 
     function toggleScroll() {
@@ -959,8 +1077,7 @@
       document.getElementById('bar-fill-choke').style.width = chokeProgress + '%';
       document.getElementById('pct-choke').textContent = pct + '%';
       document.getElementById('choke-vignette').style.opacity = (chokeProgress / 100).toFixed(2);
-      // 窒息越高，畫面越模糊（最高 6px）
-      const blurPx = (chokeProgress / 100) * 6;
+      const blurPx = (chokeProgress / 100) * 7;
       document.getElementById('duel-camera').style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
     }
 
@@ -968,7 +1085,11 @@
       if (chokeTimer) { clearInterval(chokeTimer); chokeTimer = null; }
     }
 
-    function resetDuelScene() {
+    function dismissDuelIntro() {
+      document.getElementById('duel-intro-overlay').classList.add('hidden');
+    }
+
+    function resetDuelScene(showIntro = false) {
       stopChokeTimer();
       duelPhase = 'back';
       burnProgress = 0;
@@ -995,35 +1116,43 @@
       document.getElementById('duel-blackout').classList.remove('show');
       setBubble(false);
 
+      const overlay = document.getElementById('duel-intro-overlay');
+      if (showIntro) overlay.classList.remove('hidden');
+      else overlay.classList.add('hidden');
+
       document.getElementById('duel-controls').innerHTML = `
         <button class="duel-btn" onclick="stepDuelTurn()">走近一步</button>
       `;
     }
 
+    function retryDuelDirectly() {
+      resetDuelScene(false);
+    }
+
     function stepDuelTurn() {
-      // 第二幕：奎若轉身冷笑（頭巾移到頭頂，露出正面五官）+ 鏡頭退後一步
       duelPhase = 'turned';
       document.getElementById('turban-back').style.display = 'none';
       document.getElementById('turban-top').style.display = 'block';
       document.getElementById('quirrell-face').style.display = 'block';
       document.getElementById('duel-camera').classList.add('step-back');
       setBubble(true, 'Quirrell 奎若',
-        '“Heh, heh, heh... I knew you would come...”',
-        '「呵呵呵，我就知道你會來……」');
+        '“Heh... heh, heh... I smelled your fear the moment you crossed the fire... I knew you would come...”',
+        '「呵呵……呵呵呵……你一穿過黑火，我就聞到你的恐懼了……我就知道你會來……」');
       document.getElementById('duel-controls').innerHTML = `
         <button class="duel-btn" onclick="stepDuelUnwrap()">繼續對峙</button>
       `;
     }
 
     function stepDuelUnwrap() {
-      // 第三幕：再轉身解開頭巾，佛地魔現身
       duelPhase = 'voldy';
+      const nameEn = getDisplayNameEn();
+      const nameZh = getDisplayNameZh();
       document.getElementById('quirrell-face').style.display = 'none';
       document.getElementById('voldy-face').style.display = 'block';
       document.getElementById('turban-top').classList.add('removed');
       setBubble(true, 'Voldemort 佛地魔',
-        "“Just as I expected... You have come for the Philosopher's Stone. Do not lie—it is in your pocket. Give it to me, join me, or face your death!”",
-        '「不出我所料……你一定是來取得魔法石的。不要撒謊，它就在你口袋裡。把它交給我，加入我，否則就等著死吧！」');
+        `“You cannot hide from me, ${nameEn}... I see the Stone trembling in your pocket. Do not lie to me. Give it to me... kneel and serve me... or I shall watch the light fade from your eyes.”`,
+        `「你躲不掉的，${nameZh}……我看得見你口袋裡發抖的魔法石。別在我面前撒謊。把它交給我……跪下臣服於我……否則，我會親眼看著你眼裡的光一點一點熄滅。」`);
       document.getElementById('duel-controls').innerHTML = `
         <button class="duel-btn danger" onclick="chooseHandOverStone()">交出魔法石 / Hand over the Stone</button>
         <button class="duel-btn" onclick="chooseRefuse()">拒絕 / Refuse</button>
@@ -1033,18 +1162,23 @@
     function chooseHandOverStone() {
       stopChokeTimer();
       setBubble(false);
+      const nameEn = getDisplayNameEn();
+      const nameZh = getDisplayNameZh();
       document.getElementById('duel-controls').innerHTML = '';
       document.getElementById('blackout-en').innerHTML =
-        'Voldemort has risen again and now rules the wizarding world.<br>And you... are the reason he succeeded.';
+        `Voldemort has risen again and now rules the wizarding world.<br>And you, ${nameEn}... are the reason he succeeded.`;
       document.getElementById('blackout-zh').innerHTML =
-        '佛地魔成功東山再起，統治魔法世界。<br>而你，便是他成功的原因。';
+        `佛地魔成功東山再起，統治魔法世界。<br>而你，${nameZh}，便是他成功的原因。`;
       document.getElementById('duel-blackout').classList.add('show');
     }
 
     function chooseRefuse() {
       duelPhase = 'seize';
+      const pw = getPronounWords();
       document.getElementById('duel-camera').classList.remove('step-back');
-      setBubble(true, 'Voldemort 佛地魔', '“Seize him!”', '「抓住他！」', true);
+      setBubble(true, 'Voldemort 佛地魔',
+        `“Then die, ${pw.enNoun}... ${pw.enCmd}”`,
+        `「那就去死吧，${pw.zhNoun}……${pw.zhCmd}」`, true);
       document.getElementById('duel-controls').innerHTML = '';
 
       setTimeout(() => {
@@ -1056,10 +1190,10 @@
           <button class="burn-tap-btn" onclick="hitBurn()">快點擊推開並灼傷他！</button>
         `;
 
-        // 窒息速度加快：每 100ms 上升 2.4%
+        // 高難度窒息速度：每 100ms 上升 4.2%
         chokeTimer = setInterval(() => {
           if (duelPhase !== 'fighting') { stopChokeTimer(); return; }
-          chokeProgress = Math.min(100, chokeProgress + 2.4);
+          chokeProgress = Math.min(100, chokeProgress + 4.2);
           updateChokeEffects();
           if (chokeProgress >= 100) {
             loseByChoke();
@@ -1074,8 +1208,8 @@
 
     function hitBurn() {
       if (duelPhase !== 'fighting') return;
-      burnProgress = Math.min(100, burnProgress + 12);
-      chokeProgress = Math.max(0, chokeProgress - 2.6);
+      burnProgress = Math.min(100, burnProgress + 9);
+      chokeProgress = Math.max(0, chokeProgress - 1.5);
 
       document.getElementById('bar-fill-burn').style.width = burnProgress + '%';
       document.getElementById('pct-burn').textContent = Math.round(burnProgress) + '%';
@@ -1111,9 +1245,9 @@
       setBubble(false);
       document.getElementById('duel-controls').innerHTML = '';
       document.getElementById('blackout-en').innerHTML =
-        'You lost consciousness...<br><em>“Heh, heh, heh... At last, the Stone is mine...”</em>';
+        '<em>“Shh... stop struggling. It’s so quiet now... Heh, heh, heh... The Stone is finally mine.”</em>';
       document.getElementById('blackout-zh').innerHTML =
-        '你逐漸失去了意識…冥冥之中，傳來佛地魔得逞的笑聲：<br>「呵呵呵……魔法石，終於是我的了……」';
+        '你逐漸失去了意識……冥冥之中，傳來佛地魔冰冷的低語：<br>「噓……別掙扎了。現在多安靜啊……呵呵呵……魔法石，終於是我的了。」';
       document.getElementById('duel-blackout').classList.add('show');
     }
 
@@ -1165,8 +1299,11 @@
       void v.offsetWidth;
       const hasStone = text.includes('stone');
       const hasNotUse = /\bnot\s+use\b/.test(text);
+
       if (hasStone && hasNotUse) {
         v.innerHTML = `<div class="stone-orb"></div><div class="vision-title">魔法石出現了</div><div class="vision-sub">因為你只想找到它，而不是為了私慾去使用它。</div>`;
+      } else if (playerName && text === playerName.toLowerCase()) {
+        v.innerHTML = `<div style="font-size:56px;">🏆✨</div><div class="vision-title">${playerName}</div><div class="vision-sub">你看見自己平安無事地走出密室，手裡閃耀著屬於你的榮耀與勇氣。</div>`;
       } else if (text === 'harry potter') {
         v.innerHTML = `<div style="font-size:56px;">👨‍👩‍👦</div><div class="vision-title">Harry Potter</div><div class="vision-sub">詹姆與莉莉微笑著站在身旁，溫暖的雙手輕輕搭在他的肩上。</div>`;
       } else if (text === 'ron weasley') {
@@ -1196,7 +1333,7 @@
       document.getElementById('scroll-sidebar').classList.remove('collapsed');
       document.getElementById('btn-toggle-scroll').textContent = '收起卷軸';
       renderBottles();
-      resetDuelScene();
+      resetDuelScene(true);
       resetMirrorBlank();
       showScene('scene-title');
     }
