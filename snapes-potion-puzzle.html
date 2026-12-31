@@ -148,19 +148,85 @@
     .door-frame.open .door-left { transform: rotateY(-108deg); }
     .door-frame.open .door-right { transform: rotateY(108deg); }
 
-    .door-cta {
+    /* 開場半透明羊皮紙簡介卡片 */
+    .intro-overlay {
       position: absolute;
-      z-index: 10;
-      bottom: 42px;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
+      z-index: 12;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 18px;
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
+    .intro-overlay.hidden {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.97);
+      pointer-events: none;
+    }
+    .intro-parchment {
+      width: min(820px, 94vw);
+      max-height: 70vh;
+      overflow-y: auto;
+      background: linear-gradient(155deg, rgba(247, 236, 210, 0.91) 0%, rgba(234, 214, 170, 0.89) 55%, rgba(223, 195, 141, 0.89) 100%);
+      color: var(--ink);
+      border: 2px solid #9d7b47;
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.75), inset 0 0 28px rgba(120, 82, 32, 0.28);
+      backdrop-filter: blur(4px);
+    }
+    .intro-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 740px) {
+      .intro-columns {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .intro-col-en {
+        border-left: none !important;
+        padding-left: 0 !important;
+        border-top: 1px dashed rgba(31,18,9,0.28);
+        padding-top: 14px;
+      }
+    }
+    .intro-heading {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #3a1f0b;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .intro-heading.en {
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .intro-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #241409;
+    }
+    .intro-text p + p { margin-top: 10px; }
+    .intro-text.en {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .intro-col-en {
+      border-left: 1px dashed rgba(31,18,9,0.28);
+      padding-left: 22px;
+    }
+
     .enter-btn {
       background: linear-gradient(135deg, #c99d2f, #f0d78c, #b58922);
       color: #1f1407;
       border: none;
-      padding: 13px 34px;
+      padding: 13px 36px;
       font-size: 16px;
       font-weight: 700;
       font-family: 'Noto Serif TC', serif;
@@ -722,14 +788,39 @@
     </div>
   </header>
 
-  <!-- 場景 1：雙扇古石門 -->
+  <!-- 場景 1：雙扇古石門 + 半透明羊皮紙雙語簡介 -->
   <section id="scene-door" class="scene active">
     <div class="door-frame" id="door-frame">
       <div class="door-behind">穿過石門…</div>
       <div class="door-leaf door-left"><div class="door-ring"></div></div>
       <div class="door-leaf door-right"><div class="door-ring"></div></div>
     </div>
-    <div class="door-cta">
+
+    <div class="intro-overlay" id="intro-overlay">
+      <div class="intro-parchment">
+        <div class="intro-columns">
+          <div class="intro-col-zh">
+            <div class="intro-heading">遊戲簡介</div>
+            <div class="intro-text">
+              <p>石內卜的魔藥謎題是《哈利波特：神秘的魔法石》小說裡守護魔法石的最後一道關卡（電影版中刪除了這段），由賽佛勒斯·石內卜設下，必須靠純邏輯推理而非魔法解開。</p>
+              <p>多數巫師習慣依賴咒語，卻常忽略邏輯推理；石內卜用這題把不少自以為是的巫師擋在門外，也順便展現他在魔藥與邏輯上的底子。</p>
+              <p>在小說中，妙麗靠邏輯推導出正確喝法，讓哈利能獨自穿過黑火面對最終考驗，自己則喝下折返藥水回去求援。</p>
+              <p><strong>現在，換你來試試看吧！</strong></p>
+            </div>
+          </div>
+
+          <div class="intro-col-en">
+            <div class="intro-heading en">Game Introduction</div>
+            <div class="intro-text en">
+              <p>Snape’s potion puzzle is the final obstacle guarding the Philosopher’s Stone in the <em>Harry Potter and the Philosopher’s Stone</em> novel (a scene left out of the film). Set by Severus Snape, it can only be solved through pure logic, not magic.</p>
+              <p>Most wizards rely heavily on spells and often overlook logical reasoning; Snape used this riddle to keep overconfident wizards out, while showing off his mastery of both potions and logic.</p>
+              <p>In the book, Hermione deduced the correct solution, allowing Harry to pass through the black fire alone to face the final challenge, while she drank the potion that sent her back for help.</p>
+              <p><strong>Now, it’s your turn to try!</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <button class="enter-btn" onclick="openDoorAndWalk()">推開古石門</button>
     </div>
   </section>
@@ -875,7 +966,9 @@
     }
 
     function openDoorAndWalk() {
+      const overlay = document.getElementById('intro-overlay');
       const frame = document.getElementById('door-frame');
+      overlay.classList.add('hidden');
       frame.classList.add('open');
       setTimeout(() => runWalkTransition('table'), 1100);
     }
@@ -1059,6 +1152,7 @@
       hintIndex = 0;
       document.getElementById('hint-box').style.display = 'none';
       document.getElementById('door-frame').classList.remove('open');
+      document.getElementById('intro-overlay').classList.remove('hidden');
       document.querySelectorAll('.clue-item').forEach(c => c.classList.remove('highlighted'));
       document.getElementById('status-banner').className = 'status-banner';
       document.getElementById('status-banner').innerHTML = '點擊每個瓶子下方的標籤：點一下<strong>劃掉排除</strong>，點兩下<strong>確認鎖定</strong>，再點一次還原。';
