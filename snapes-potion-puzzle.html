@@ -343,6 +343,9 @@
     .corridor-end.to-table {
       background: radial-gradient(circle, rgba(168,85,247,0.8) 0%, rgba(212,175,55,0.3) 40%, transparent 72%);
     }
+    .corridor-end.to-duel {
+      background: radial-gradient(circle, rgba(225,29,72,0.75) 0%, rgba(20,20,28,0.85) 45%, transparent 75%);
+    }
     .corridor-end.to-mirror {
       background: radial-gradient(circle, rgba(240,215,140,0.9) 0%, rgba(16,16,24,0.8) 48%, transparent 75%);
     }
@@ -649,6 +652,137 @@
     .status-banner.error { border-color: var(--danger); color: #fecdd3; }
     .status-banner.success { border-color: var(--forward); color: #a7f3d0; }
 
+    /* ========== 新場景：奎若與佛地魔對峙（方案 A） ========== */
+    #scene-duel {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 32%, rgba(225, 29, 72, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #1d121a 0%, #070508 78%);
+    }
+    #scene-duel.shake {
+      animation: duelShake 0.22s ease;
+    }
+    @keyframes duelShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-8px, 4px); }
+      50% { transform: translate(8px, -4px); }
+      75% { transform: translate(-5px, -3px); }
+    }
+    .duel-card {
+      position: relative;
+      width: min(680px, 94vw);
+      padding: 28px 30px;
+      border-radius: 16px;
+      background: rgba(16, 11, 18, 0.88);
+      border: 1.5px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(225, 29, 72, 0.08);
+      text-align: center;
+      overflow: hidden;
+    }
+    .duel-icon {
+      font-size: 62px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.65));
+      transition: transform 0.15s ease;
+    }
+    .duel-icon.burning {
+      filter: drop-shadow(0 0 32px rgba(251, 191, 36, 0.95));
+      transform: scale(1.12);
+    }
+    .duel-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .duel-text {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #f3e8d5;
+      margin-bottom: 18px;
+    }
+    .duel-quote {
+      font-family: Georgia, 'Noto Serif TC', serif;
+      font-size: 14px;
+      color: #fda4af;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .duel-choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .duel-btn {
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-soft);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .duel-btn:hover {
+      background: rgba(212, 175, 55, 0.4);
+      transform: translateY(-2px);
+    }
+    .duel-btn.danger {
+      border-color: var(--danger);
+      background: rgba(225, 29, 72, 0.22);
+      color: #fecdd3;
+    }
+    .duel-btn.danger:hover {
+      background: rgba(225, 29, 72, 0.45);
+    }
+    .burn-bar-wrap {
+      width: 100%;
+      max-width: 420px;
+      height: 18px;
+      margin: 0 auto 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+    .burn-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444, #fde047);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.9);
+      transition: width 0.15s ease;
+    }
+    .burn-btn {
+      padding: 14px 36px;
+      font-size: 17px;
+      font-weight: 700;
+      font-family: 'Noto Serif TC', serif;
+      border-radius: 999px;
+      border: 2px solid #fde047;
+      background: radial-gradient(circle, #f59e0b, #b91c1c);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.7);
+      transition: transform 0.08s ease;
+    }
+    .burn-btn:active { transform: scale(0.93); }
+    .spark-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.45) 0%, transparent 65%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .spark-flash.show { opacity: 1; }
+
     /* ========== 場景 4：意若思鏡 ========== */
     #scene-mirror {
       flex-direction: column;
@@ -884,7 +1018,6 @@
 
   <!-- 場景 3：魔藥謎題主場景 -->
   <section id="scene-puzzle" class="scene">
-    <!-- 左側加寬常駐雙語卷軸 -->
     <aside class="scroll-sidebar" id="scroll-sidebar">
       <div class="parchment">
         <div class="parchment-header">
@@ -939,7 +1072,6 @@
       </div>
     </aside>
 
-    <!-- 右側橡木長桌 -->
     <main class="table-stage">
       <div class="fire-arches">
         <div class="arch-badge arch-purple"><span class="flame-dot flame-purple"></span>紫火（退回入口）</div>
@@ -954,6 +1086,28 @@
         點擊每個瓶子下方的標籤：點一下<strong>劃掉排除</strong>，點兩下<strong>確認鎖定</strong>，再點一次還原。
       </div>
     </main>
+  </section>
+
+  <!-- 新場景：奎若 / 佛地魔決鬥（方案 A：原著觸碰灼傷互動） -->
+  <section id="scene-duel" class="scene">
+    <div class="duel-card">
+      <div class="spark-flash" id="spark-flash"></div>
+      <div class="duel-icon" id="duel-icon">🐍</div>
+      <h2 class="duel-title" id="duel-title">最終對峙：奎若與佛地魔</h2>
+      <div class="duel-text" id="duel-text">
+        奎若緩緩解開紫色的頭巾——他的後腦勺上竟長著一張蒼白、蛇一般的臉孔。
+      </div>
+      <div class="duel-quote" id="duel-quote">
+        「把你口袋裡的魔法石交給我……否則你就得像你父母一樣死去。」
+      </div>
+
+      <div id="duel-action-area">
+        <div class="duel-choices">
+          <button class="duel-btn danger" onclick="duelBadEnding()">交出魔法石</button>
+          <button class="duel-btn" onclick="startBurnPhase()">拒絕並護住口袋</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 場景 4：意若思鏡 + 鏡前簡介卡片 -->
@@ -992,7 +1146,7 @@
             <div class="intro-text">
               <p>意若思鏡是《哈利波特》系列中一面古老的魔法鏡，能映照出凝視者內心深處最迫切、最強烈的渴望。</p>
               <p>它不會顯示事實或未來，也不算實用的魔法工具；據阿不思·鄧不利多所說，只有世上最快樂、心滿意足的人，才會在鏡中看見自己的原本模樣。</p>
-              <p>在原著中，哈利在穿越黑火後遇到了佛地魔並與之決戰；但在此遊戲中，並沒有納入佛地魔，所以就請好好體驗一下意若思鏡吧～</p>
+              <p>擊退佛地魔之後，密室恢復了寂靜——現在，就請好好體驗一下這面古老的意若思鏡吧～</p>
             </div>
           </div>
 
@@ -1001,7 +1155,7 @@
             <div class="intro-text en">
               <p>The Mirror of Erised is an ancient magical mirror in the <em>Harry Potter</em> series that reveals the deepest, most desperate desire of whoever stands before it.</p>
               <p>It shows neither truth nor the future, nor is it a practical tool; according to Albus Dumbledore, the happiest person on earth would look into the mirror and see only themselves, exactly as they are.</p>
-              <p>In the book, Harry passes through the black fire and confronts Voldemort in the final battle. In this game, however, Voldemort is not included—so please take your time and enjoy exploring the Mirror of Erised!</p>
+              <p>Now that Voldemort has been driven away and silence returns to the chamber, take your time and enjoy exploring the Mirror of Erised!</p>
             </div>
           </div>
         </div>
@@ -1022,7 +1176,6 @@
       { id: 7, label: '7 號', size: '偏瘦', w: 34, h: 84, color: '#d97706', neck: 11, content: 'wine' }
     ];
 
-    // 純邏輯引導，絕不透露任何瓶號或答案
     const HINTS = [
       '步驟 1：先從第四條線索下手，找出哪兩個位置裝著同樣的東西，它們不可能是毒藥或前進／後退藥水嗎？',
       '步驟 2：再結合第三條線索，看看最小與最大的瓶子分別落在哪裡，把它們的「毒藥」選項劃掉。',
@@ -1030,6 +1183,7 @@
       '步驟 4：最後回到第二條線索，排在兩端的瓶子都不是前進用的，剩下的選項應該就很清楚囉！'
     ];
     let hintIndex = 0;
+    let burnProgress = 0;
 
     function showScene(id) {
       document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
@@ -1044,10 +1198,8 @@
     }
 
     function openDoorAndWalk() {
-      const overlay = document.getElementById('intro-overlay');
-      const frame = document.getElementById('door-frame');
-      overlay.classList.add('hidden');
-      frame.classList.add('open');
+      document.getElementById('intro-overlay').classList.add('hidden');
+      document.getElementById('door-frame').classList.add('open');
       setTimeout(() => runWalkTransition('table'), 1100);
     }
 
@@ -1055,10 +1207,17 @@
       const endGlow = document.getElementById('corridor-end');
       const caption = document.getElementById('walk-caption');
       const world = document.getElementById('corridor-world');
-      endGlow.className = 'corridor-end ' + (target === 'mirror' ? 'to-mirror' : 'to-table');
-      caption.textContent = target === 'mirror'
-        ? '冰涼的藥水護住了你。你穿過毫無溫度的黑火，看見一座巨大的金框古鏡，正靜靜映著幽暗的石室…'
-        : '推開沉重石門，前方的紫火與黑火轟然燃起，七瓶未知的魔藥正在橡木長桌上等著你…';
+
+      if (target === 'duel') {
+        endGlow.className = 'corridor-end to-duel';
+        caption.textContent = '冰涼的藥水護住了你。你穿過毫無溫度的黑火，卻聽見石室深處傳來一陣陰冷的低語…';
+      } else if (target === 'mirror') {
+        endGlow.className = 'corridor-end to-mirror';
+        caption.textContent = '佛地魔的黑霧尖叫著消散在空氣中。石室恢復了平靜，那座巨大的金框古鏡正靜靜佇立在你眼前…';
+      } else {
+        endGlow.className = 'corridor-end to-table';
+        caption.textContent = '推開沉重石門，前方的紫火與黑火轟然燃起，七瓶未知的魔藥正在橡木長桌上等著你…';
+      }
 
       world.classList.remove('walking');
       void world.offsetWidth;
@@ -1066,7 +1225,10 @@
       world.classList.add('walking');
 
       setTimeout(() => {
-        if (target === 'mirror') {
+        if (target === 'duel') {
+          resetDuelScene();
+          showScene('scene-duel');
+        } else if (target === 'mirror') {
           goToMirror();
         } else {
           showScene('scene-puzzle');
@@ -1137,7 +1299,7 @@
       if (b.content === 'forward') {
         banner.className = 'status-banner success';
         banner.innerHTML = '冰涼的感覺流遍全身！你選對了前進的魔藥，準備穿越黑火…';
-        setTimeout(() => runWalkTransition('mirror'), 1200);
+        setTimeout(() => runWalkTransition('duel'), 1200);
       } else if (b.content === 'back') {
         banner.className = 'status-banner';
         banner.innerHTML = `你喝下了 ${b.label}，這瓶能讓你安全退回<strong>紫火</strong>之外，但不是前進的那瓶。`;
@@ -1148,6 +1310,82 @@
         banner.className = 'status-banner error';
         banner.innerHTML = `糟了！${b.label} 是<strong>毒藥</strong>，再仔細對照卷軸上的線索吧！`;
       }
+    }
+
+    /* ========== 奎若 / 佛地魔決鬥邏輯（方案 A） ========== */
+    function resetDuelScene() {
+      burnProgress = 0;
+      document.getElementById('duel-icon').textContent = '🐍';
+      document.getElementById('duel-icon').classList.remove('burning');
+      document.getElementById('duel-title').textContent = '最終對峙：奎若與佛地魔';
+      document.getElementById('duel-text').innerHTML = '奎若緩緩解開紫色的頭巾——他的後腦勺上竟長著一張蒼白、蛇一般的臉孔。';
+      document.getElementById('duel-quote').textContent = '「把你口袋裡的魔法石交給我……否則你就得像你父母一樣死去。」';
+      document.getElementById('duel-action-area').innerHTML = `
+        <div class="duel-choices">
+          <button class="duel-btn danger" onclick="duelBadEnding()">交出魔法石</button>
+          <button class="duel-btn" onclick="startBurnPhase()">拒絕並護住口袋</button>
+        </div>
+      `;
+    }
+
+    function duelBadEnding() {
+      document.getElementById('duel-icon').textContent = '💀';
+      document.getElementById('duel-title').textContent = '壞結局：黑暗降臨';
+      document.getElementById('duel-text').textContent = '佛地魔奪走了魔法石，重獲永生。霍格華茲再也沒有人能阻止他了……';
+      document.getElementById('duel-quote').textContent = '「明智的選擇，但也太天真了。」';
+      document.getElementById('duel-action-area').innerHTML = `
+        <div class="duel-choices">
+          <button class="duel-btn" onclick="resetDuelScene()">重新選擇</button>
+        </div>
+      `;
+    }
+
+    function startBurnPhase() {
+      burnProgress = 0;
+      document.getElementById('duel-icon').textContent = '🔥';
+      document.getElementById('duel-title').textContent = '母親的愛護住了你！';
+      document.getElementById('duel-text').textContent = '「抓住他！」佛地魔尖叫著。奎若猛撲上來，但他的皮膚一碰到你的手就瞬間灼傷起泡！快連續點擊抵擋他！';
+      document.getElementById('duel-quote').textContent = '「這是什麼魔法？！我碰不了他！快給我殺了他！」';
+      document.getElementById('duel-action-area').innerHTML = `
+        <div class="burn-bar-wrap"><div class="burn-bar-fill" id="burn-bar-fill"></div></div>
+        <button class="burn-btn" onclick="hitBurn()">抵擋並抓住他的臉！（<span id="burn-pct">0</span>%）</button>
+      `;
+    }
+
+    function hitBurn() {
+      burnProgress = Math.min(100, burnProgress + 16);
+      const fill = document.getElementById('burn-bar-fill');
+      const pct = document.getElementById('burn-pct');
+      if (fill) fill.style.width = burnProgress + '%';
+      if (pct) pct.textContent = burnProgress;
+
+      // 視覺震動與火花閃光
+      const duelScene = document.getElementById('scene-duel');
+      const flash = document.getElementById('spark-flash');
+      const icon = document.getElementById('duel-icon');
+      duelScene.classList.remove('shake');
+      void duelScene.offsetWidth;
+      duelScene.classList.add('shake');
+      flash.classList.add('show');
+      icon.classList.add('burning');
+      setTimeout(() => {
+        flash.classList.remove('show');
+        icon.classList.remove('burning');
+      }, 170);
+
+      if (burnProgress >= 100) {
+        duelVictory();
+      }
+    }
+
+    function duelVictory() {
+      document.getElementById('duel-icon').textContent = '✨';
+      document.getElementById('duel-title').textContent = '成功擊退佛地魔！';
+      document.getElementById('duel-text').textContent = '耀眼的金光吞沒了奎若的身軀，他化為灰燼。一團漆黑的霧影發出刺耳尖叫，穿過你的身體逃入夜空……';
+      document.getElementById('duel-quote').textContent = '一切終於平靜下來。你轉過身，望向那面靜靜矗立的意若思鏡。';
+      document.getElementById('duel-action-area').innerHTML = `
+        <button class="enter-btn" onclick="runWalkTransition('mirror')">走向意若思鏡</button>
+      `;
     }
 
     /* ========== 意若思鏡邏輯 ========== */
@@ -1245,6 +1483,7 @@
       document.getElementById('scroll-sidebar').classList.remove('collapsed');
       document.getElementById('btn-toggle-scroll').textContent = '收起卷軸';
       renderBottles();
+      resetDuelScene();
       resetMirrorBlank();
       showScene('scene-title');
     }
